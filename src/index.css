@@ -5062,12 +5062,21 @@ body {
   }
 }
 
-/* Modern Web Guidance: prevent scroll chaining under open modals */
+/* Modern Web Guidance: prevent scroll chaining, CLS, and mobile viewport bar clipping */
 .chem-modal-backdrop,
 .chem-modal-panel,
 .modal-backdrop-fullscreen {
   overscroll-behavior: contain;
 }
+
+.chem-modal-panel {
+  max-height: 92dvh;
+}
+
+.module-topic-visual-card img {
+  aspect-ratio: 16 / 9;
+}
+
 
 
 
