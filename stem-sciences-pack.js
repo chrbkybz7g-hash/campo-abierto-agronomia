@@ -554,6 +554,114 @@ Capítulos clave para Física I (3.º Ciclo) y Física II (4.º Ciclo):
     updatedAt: '2026-12-21T10:28:00.000Z'
   },
   {
+    id: 'stem-calc2-formulario',
+    resourceType: 'documento',
+    difficulty: 'Intermedio',
+    resourceUrl: '/materials/stem-calc2-formulario.pdf',
+    solutionSteps: '',
+    title: 'Formulario PDF de Cálculo II: Integrales, Técnicas y Volúmenes de Riego (4 páginas)',
+    summary: 'Formulario descargable en PDF con tablas de antiderivadas, Teorema Fundamental del Cálculo, sustitución, integración por partes y caudales.',
+    body: `FORMULARIO DE ESTUDIO — CÁLCULO II
+
+1. ANTIDERIVADAS FUNDAMENTALES
+• ∫ xⁿ dx = xⁿ⁺¹ ÷ (n + 1) + C  (n ≠ −1)   |   ∫ (1/x) dx = ln|x| + C
+• ∫ eˣ dx = eˣ + C   |   ∫ sen(x) dx = −cos(x) + C   |   ∫ cos(x) dx = sen(x) + C
+
+2. TEOREMA FUNDAMENTAL DEL CÁLCULO Y ÁREAS
+• ∫ₐᵇ f(x) dx = F(b) − F(a), donde F'(x) = f(x).
+• Área entre dos curvas: A = ∫ₐᵇ [f(x) − g(x)] dx.
+
+3. TÉCNICAS DE INTEGRACIÓN
+• Sustitución: ∫ f(g(x))·g'(x) dx = ∫ f(u) du.
+• Integración por partes: ∫ u dv = u·v − ∫ v du (regla ILATE).
+
+4. APLICACIÓN HIDROLÓGICA EN RIEGO
+• Volumen acumulado de bombeo o lluvia: V = ∫ Q(t) dt (en m³).`,
+    area: 'Ciencias Básicas',
+    cycle: 3,
+    courseName: 'Cálculo II',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T19:38:00.000Z',
+    updatedAt: '2026-12-29T19:38:00.000Z'
+  },
+  {
+    id: 'stem-fis1-presentacion',
+    resourceType: 'presentacion',
+    difficulty: 'Básico',
+    resourceUrl: '/materials/stem-fis1-presentacion.pptx',
+    solutionSteps: '',
+    title: 'Presentación: Física I (General) — Mecánica Aplicada a Maquinaria Agrícola (10 Diapositivas)',
+    summary: 'Diapositivas 16:9 descargables (.pptx) sobre unidades agrícolas, vectores de tiro, cinemática, Leyes de Newton, potencia en HP/kW y torque.',
+    body: `DIAPOSITIVA 1 — Magnitudes y unidades agrícolas
+Conversiones clave en campo: 1 ha = 10,000 m², 1 mz ≈ 0.70 ha, 1 HP = 745.7 W y 1 bar ≈ 14.5 PSI.
+
+DIAPOSITIVA 2 — Vectores y fuerzas de tracción
+Descomposición de fuerzas en el enganche de tres puntos del tractor: Fx = F·cos(θ) y Fy = F·sen(θ).
+
+DIAPOSITIVA 3 — Cinemática en labores de campo
+Relación v = d / t para calibrar velocidad de avance del tractor y dosificación de aspersores (L/ha).
+
+DIAPOSITIVA 4 — Leyes de Newton y fricción en suelo
+F = m·a y resistencia de tiro suelo-implemento; importancia del lastre para mantener el patinaje óptimo entre 10% y 15%.
+
+DIAPOSITIVA 5 — Trabajo, energía y potencia mecánica
+Trabajo W = F·d·cos(θ) y potencia útil P = F·v para dimensionar tractores en barra de tiro y toma de fuerza (TDF).
+
+DIAPOSITIVA 6 — Torque, estática y centro de gravedad
+Momento τ = r × F en mantenimiento mecánico y cálculo de estabilidad para evitar vuelcos en laderas.
+
+DIAPOSITIVA 7 — Impulso, momento e inercia
+Inercia rotacional en volantes de picadoras de pasto y fuerzas dinámicas al frenar remolques cargados.
+
+DIAPOSITIVA 8 — Aplicación integral en finca
+Cálculo completo de fuerza de tiro, potencia al motor (HP) y consumo estimado en una jornada de labranza.`,
+    area: 'Ciencias Básicas',
+    cycle: 3,
+    courseName: 'Física I (General)',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T19:38:00.000Z',
+    updatedAt: '2026-12-29T19:38:00.000Z'
+  },
+  {
+    id: 'stem-fis1-formulario',
+    resourceType: 'documento',
+    difficulty: 'Básico',
+    resourceUrl: '/materials/stem-fis1-formulario.pdf',
+    solutionSteps: '',
+    title: 'Formulario PDF de Física I (General): Vectores, Dinámica, Potencia y Torque (4 páginas)',
+    summary: 'Formulario descargable en PDF con conversiones agrícolas, ecuaciones de cinemática, Leyes de Newton, potencia mecánica y estabilidad.',
+    body: `FORMULARIO DE ESTUDIO — FÍSICA I (GENERAL)
+
+1. CONVERSIONES AGRÍCOLAS Y MECÁNICAS
+• 1 ha = 10,000 m² = 1.43 mz   |   1 HP = 745.7 W ≈ 0.746 kW   |   1 bar = 100 kPa ≈ 14.5 PSI
+
+2. VECTORES Y CINEMÁTICA
+• Fx = F·cos(θ),  Fy = F·sen(θ),  R = √(Rx² + Ry²)
+• MRU: d = v·t   |   MRUA: v = v₀ + a·t,  d = v₀·t + ½·a·t²
+
+3. DINÁMICA, TRABAJO Y POTENCIA
+• ΣF = m·a   |   Fricción: fr = μ·N
+• Trabajo: W = F·d·cos(θ)   |   Potencia: P = W ÷ t = F·v
+
+4. TORQUE Y ESTÁTICA
+• τ = r·F·sen(θ)   |   Equilibrio: ΣF = 0 y Στ = 0`,
+    area: 'Ciencias Básicas',
+    cycle: 3,
+    courseName: 'Física I (General)',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T19:38:00.000Z',
+    updatedAt: '2026-12-29T19:38:00.000Z'
+  },
+  {
     id: 'stem-fis2-formulario',
     resourceType: 'documento',
     difficulty: 'Intermedio',

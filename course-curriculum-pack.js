@@ -1437,6 +1437,172 @@ P = 18,000 ÷ 746 = 24.1 HP efectivos en la barra de tiro (considerando eficienc
     createdAt: '2026-12-20T15:37:00.000Z',
     updatedAt: '2026-12-20T15:37:00.000Z'
   },
+  {
+    id: 'cur-c03-bioquimica-manual',
+    resourceType: 'documento',
+    difficulty: 'Intermedio',
+    resourceUrl: '/materials/cur-c03-bioquimica-manual.pdf',
+    solutionSteps: '',
+    title: 'Manual de Bioquímica Agrícola: Enzimas, Fotosíntesis y Metabolismo (4 páginas)',
+    summary: 'Manual descargable en PDF sobre cinética enzimática, ATP, rutas C3/C4/CAM, respiración celular y metabolitos secundarios en cultivos.',
+    body: `MANUAL DE ESTUDIO — BIOQUÍMICA AGRÍCOLA
+
+1. Agua, pH y amortiguadores celulares en tejidos vegetales.
+2. Enzimas y cinética de Michaelis-Menten; efecto de temperatura y pH en actividad enzimática.
+3. Carbohidratos: glucosa, sacarosa, almidón y celulosa en llenado de grano y fruto.
+4. Lípidos de membrana y ceras cuticulares frente a estrés hídrico.
+5. Aminoácidos, proteínas de reserva y asimilación de nitrógeno.
+6. Fotosíntesis: fase luminosa, Ciclo de Calvin (C3) y estrategias C4 (maíz, caña) y CAM (piña).
+7. Glucólisis, Ciclo de Krebs y fosforilación oxidativa en raíces y postcosecha.
+8. Metabolitos secundarios (fenoles, terpenos, alcaloides) en defensa vegetal y calidad de café/cacao.`,
+    area: 'Ciencias Básicas',
+    cycle: 3,
+    courseName: 'Bioquímica',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T19:38:00.000Z',
+    updatedAt: '2026-12-29T19:38:00.000Z'
+  },
+  {
+    id: 'cur-c03-botanica-presentacion',
+    resourceType: 'presentacion',
+    difficulty: 'Básico',
+    resourceUrl: '/materials/cur-c03-botanica-presentacion.pptx',
+    solutionSteps: '',
+    title: 'Presentación: Botánica Sistemática — Taxonomía y Familias Agrícolas (10 Diapositivas)',
+    summary: 'Diapositivas 16:9 descargables (.pptx) sobre nomenclatura binomial, claves dicotómicas, morfología floral y familias agrícolas clave.',
+    body: `DIAPOSITIVA 1 — Taxonomía y nomenclatura botánica
+Reglas de escritura científica binomial (Coffea arabica L., Zea mays L.) y jerarquía de familia, género, especie y cultivar.
+
+DIAPOSITIVA 2 — Claves dicotómicas y herbario agrícola
+Colecta, prensado, etiquetado con localidad/altitud y uso de claves dicotómicas en campo.
+
+DIAPOSITIVA 3 — Morfología floral y frutos diagnósticos
+Cáliz, corola, androceo, gineceo, fórmulas florales y tipos de fruto (legumbre, cariópside, baya, drupa, cápsula).
+
+DIAPOSITIVA 4 — Monocotiledóneas clave de Guatemala
+Poaceae (maíz, caña, arroz), Musaceae (banano, plátano) y Zingiberaceae (cardamomo).
+
+DIAPOSITIVA 5 — Fabaceae y Solanaceae
+Simbiosis Rhizobium en Fabaceae y precaución fitosanitaria al rotar tomate y papa (Solanaceae).
+
+DIAPOSITIVA 6 — Rubiaceae, Cucurbitaceae y Brassicaceae
+Estípulas interpeciolares del café, zarcillos en cucurbitáceas y brásicas de exportación del altiplano.
+
+DIAPOSITIVA 7 — Frutales, agroforestales y malezas
+Identificación temprana de Asteraceae, Rutaceae, Lauraceae (aguacate) y Malvaceae (cacao).
+
+DIAPOSITIVA 8 — Taxonomía aplicada a rotaciones
+Matriz práctica de rotación por familia botánica para cortar ciclos de plagas y nematodos.`,
+    area: 'Producción de Cultivos',
+    cycle: 3,
+    courseName: 'Botánica Sistemática',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T19:38:00.000Z',
+    updatedAt: '2026-12-29T19:38:00.000Z'
+  },
+  {
+    id: 'cur-c03-climatologia-manual',
+    resourceType: 'documento',
+    difficulty: 'Básico',
+    resourceUrl: '/materials/cur-c03-climatologia-manual.pdf',
+    solutionSteps: '',
+    title: 'Manual de Climatología y Zonas de Vida de Holdridge en Guatemala (4 páginas)',
+    summary: 'Manual descargable en PDF sobre gradiente térmico altitudinal, balance hídrico, evapotranspiración, canícula y riesgo de heladas.',
+    body: `MANUAL DE ESTUDIO — CLIMATOLOGÍA Y ZONAS DE VIDA
+
+1. Tiempo atmosférico vs. clima y red de estaciones agrometeorológicas (INSIVUMEH).
+2. Radiación solar, fotoperíodo y grados-día de desarrollo (GDD) en cultivos.
+3. Gradiente térmico altitudinal (~0.6 °C por cada 100 m de elevación) y pisos térmicos.
+4. Precipitación, evapotranspiración potencial (ETo) y balance hídrico climático.
+5. Sistema de Zonas de Vida de Holdridge aplicado a Guatemala.
+6. Microclimas agrícolas: Costa Sur, Bocacosta, Verapaces, Altiplano y Corredor Seco.
+7. Canícula de medio verano (julio–agosto) y ventanas de siembra en secano.
+8. Gestión de riesgo por heladas radiativas, vientos y tormentas tropicales.`,
+    area: 'Agua y Clima',
+    cycle: 3,
+    courseName: 'Climatología y Zonas de Vida',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T19:38:00.000Z',
+    updatedAt: '2026-12-29T19:38:00.000Z'
+  },
+  {
+    id: 'cur-c03-topografia-presentacion',
+    resourceType: 'presentacion',
+    difficulty: 'Intermedio',
+    resourceUrl: '/materials/cur-c03-topografia-presentacion.pptx',
+    solutionSteps: '',
+    title: 'Presentación: Topografía Aplicada — Planimetría, Altimetría y Curvas a Nivel (10 Diapositivas)',
+    summary: 'Diapositivas 16:9 descargables (.pptx) sobre escalas, rumbos, azimuts, estación total, nivelación diferencial y trazado con nivel en A.',
+    body: `DIAPOSITIVA 1 — Fundamentos y escalas agrícolas
+Escalas cartográficas, lectura de hojas topográficas y conversiones entre m², hectáreas, manzanas y cuerdas.
+
+DIAPOSITIVA 2 — Planimetría con cinta y brújula
+Conversión entre rumbo y azimut (0°–360°), proyecciones Norte-Sur / Este-Oeste y error de cierre.
+
+DIAPOSITIVA 3 — Estación total, GNSS y cálculo de áreas
+Levantamiento de polígonos irregulares y método de coordenadas (Gauss) para áreas exactas.
+
+DIAPOSITIVA 4 — Altimetría y nivelación diferencial
+Lectura de mira estadimétrica, cálculo de cotas y pendiente en porcentaje S% = (Δh / D) × 100.
+
+DIAPOSITIVA 5 — Curvas a nivel y nivel en A
+Construcción, calibración y trazado de curvas a nivel para conservación de suelos en laderas.
+
+DIAPOSITIVA 6 — Obras de conservación y drenaje
+Diseño de acequias de ladera (pendiente 0.5%–1%), barreras vivas y terrazas individuales.
+
+DIAPOSITIVA 7 — Perfiles, volúmenes y trazado de riego
+Cálculo de volumen de reservorios por secciones transversales y desnivel topográfico para riego.
+
+DIAPOSITIVA 8 — Planificación topográfica de finca
+Flujo completo de libreta de campo a plano y diseño conservacionista en fincas de ladera.`,
+    area: 'Gestión y Tecnología',
+    cycle: 3,
+    courseName: 'Topografía Aplicada a la Agricultura',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T19:38:00.000Z',
+    updatedAt: '2026-12-29T19:38:00.000Z'
+  },
+  {
+    id: 'cur-c03-topografia-manual',
+    resourceType: 'documento',
+    difficulty: 'Intermedio',
+    resourceUrl: '/materials/cur-c03-topografia-manual.pdf',
+    solutionSteps: '',
+    title: 'Manual de Topografía Aplicada a la Agricultura: Levantamientos y Conservación (4 páginas)',
+    summary: 'Manual descargable en PDF con fórmulas de rumbos, azimuts, áreas por coordenadas, nivelación diferencial y trazado con nivel en A.',
+    body: `MANUAL DE ESTUDIO — TOPOGRAFÍA APLICADA A LA AGRICULTURA
+
+1. Escalas topográficas y conversiones agrarias (ha, mz, cuerdas, varas cuadradas).
+2. Levantamiento con cinta y brújula: rumbos, azimuts y corrección de cierre.
+3. Cálculo de área de polígonos por el método de coordenadas (fórmula de Gauss).
+4. Nivelación diferencial: vista atrás (VA), altura de instrumento (AI) y vista adelante (VD).
+5. Cálculo de pendiente del terreno S(%) = (Δh ÷ distancia horizontal) × 100.
+6. Calibración y uso del nivel en A para trazado de curvas a nivel en laderas.
+7. Diseño de acequias de desviación, terrazas y barreras vivas.
+8. Cubicación de reservorios agrícolas y perfiles longitudinales de tuberías de riego.`,
+    area: 'Gestión y Tecnología',
+    cycle: 3,
+    courseName: 'Topografía Aplicada a la Agricultura',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T19:38:00.000Z',
+    updatedAt: '2026-12-29T19:38:00.000Z'
+  },
 
   // 4.° Ciclo
   {
