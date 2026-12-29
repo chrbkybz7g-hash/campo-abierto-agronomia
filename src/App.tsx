@@ -60,14 +60,15 @@ import {
   type StudyDeckRecord
 } from './types';
 import { PensumExplorer, ResourceTypeBadge } from './components/PensumExplorer';
-import { FieldTools } from './components/FieldTools';
-import { CommunityQA } from './components/CommunityQA';
-import { PublishStudio } from './components/PublishStudio';
-import { SlideDeckViewer } from './components/SlideDeckViewer';
-import { StudyStudio } from './components/StudyStudio';
-import { AdminStudio } from './components/AdminStudio';
 import { AgronomyDiagram, pickDiagramId } from './components/AgronomyDiagram';
 import { getCourseVisual } from './courseVisuals';
+
+const FieldTools = React.lazy(() => import('./components/FieldTools').then((m) => ({ default: m.FieldTools })));
+const CommunityQA = React.lazy(() => import('./components/CommunityQA').then((m) => ({ default: m.CommunityQA })));
+const PublishStudio = React.lazy(() => import('./components/PublishStudio').then((m) => ({ default: m.PublishStudio })));
+const SlideDeckViewer = React.lazy(() => import('./components/SlideDeckViewer').then((m) => ({ default: m.SlideDeckViewer })));
+const StudyStudio = React.lazy(() => import('./components/StudyStudio').then((m) => ({ default: m.StudyStudio })));
+const AdminStudio = React.lazy(() => import('./components/AdminStudio').then((m) => ({ default: m.AdminStudio })));
 
 const ADMIN_EMAIL = 'byronrodolfocolindres@gmail.com';
 
@@ -802,6 +803,9 @@ export function App() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Saltar al contenido principal
+      </a>
       {isAdminUser && (
         <div className={`admin-preview-bar ${previewAsVisitor ? 'is-visitor' : ''}`}>
           <span>
@@ -918,7 +922,8 @@ export function App() {
         </div>
       </header>
 
-      <main className="main-wrap">
+      <main id="main-content" tabIndex={-1} className="main-wrap">
+        <React.Suspense fallback={<div className="empty-state">Cargando módulo…</div>}>
         {(authNotice || needsExternalAuth) && (
           <div className="alert-banner" role="alert">
             <span>{authNotice || 'Abre la página en una pestaña nueva para iniciar sesión.'}</span>
@@ -1326,6 +1331,7 @@ export function App() {
             showToast={showToast}
           />
         )}
+        </React.Suspense>
       </main>
 
       {/* Mobile Bottom Navigation */}
@@ -1405,10 +1411,12 @@ export function App() {
 
               {/* 1. Interactive 16:9 Visual Slide Deck + Real .pptx Download */}
               {isPresentation && (
-                <SlideDeckViewer
-                  article={readingArticle}
-                  downloadHref={isPptx ? resolvedHref : null}
-                />
+                <React.Suspense fallback={<div className="empty-state">Cargando presentación…</div>}>
+                  <SlideDeckViewer
+                    article={readingArticle}
+                    downloadHref={isPptx ? resolvedHref : null}
+                  />
+                </React.Suspense>
               )}
 
               {/* 2. Real Playable Embedded YouTube Player + Direct YouTube Button */}
