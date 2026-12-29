@@ -14,11 +14,13 @@ import {
   LogIn,
   LogOut,
   MessageCircleQuestion,
+  Moon,
   PenSquare,
   Search,
   Share2,
   ShieldCheck,
   Sprout,
+  Sun,
   X
 } from 'lucide-react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
@@ -62,6 +64,7 @@ import {
 import { PensumExplorer, ResourceTypeBadge } from './components/PensumExplorer';
 import { AgronomyDiagram, pickDiagramId } from './components/AgronomyDiagram';
 import { getCourseVisual } from './courseVisuals';
+import { GlobalSearchBar } from './components/GlobalSearchBar';
 
 const FieldTools = React.lazy(() => import('./components/FieldTools').then((m) => ({ default: m.FieldTools })));
 const CommunityQA = React.lazy(() => import('./components/CommunityQA').then((m) => ({ default: m.CommunityQA })));
@@ -156,6 +159,25 @@ export function App() {
   const [visibleCount, setVisibleCount] = useState<number>(12);
   const [readingArticle, setReadingArticle] = useState<Article | null>(null);
   const [showSolution, setShowSolution] = useState(false);
+  const [pendingCourseForPensum, setPendingCourseForPensum] = useState<Course | null>(null);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('campoabierto_theme_v1') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const theme = darkMode ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem('campoabierto_theme_v1', theme);
+    } catch {
+      // ignore
+    }
+  }, [darkMode]);
 
   // Cross-tab prefill helpers
   const [prefillCourse, setPrefillCourse] = useState<Course | null>(null);
@@ -918,6 +940,16 @@ export function App() {
                 Iniciar sesión
               </button>
             )}
+            <button
+              id="theme-toggle-btn"
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => setDarkMode((prev) => !prev)}
+              title={darkMode ? 'Cambiar a modo claro' : 'Cambiar a modo nocturno'}
+              aria-label={darkMode ? 'Cambiar a modo claro' : 'Cambiar a modo nocturno'}
+            >
+              {darkMode ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
           </div>
         </div>
       </header>
@@ -971,6 +1003,16 @@ export function App() {
                     Calculadoras de campo
                   </button>
                 </div>
+                <GlobalSearchBar
+                  courses={courses}
+                  articles={publicArticles}
+                  onOpenCourse={(course) => {
+                    setPendingCourseForPensum(course);
+                    setActiveTab('pensum');
+                  }}
+                  onOpenArticle={openArticleReader}
+                  onOpenTools={() => setActiveTab('herramientas')}
+                />
               </div>
               <div className="hero-media">
                 <img
@@ -1222,6 +1264,8 @@ export function App() {
               setStudyPrefillArticle(null);
               setActiveTab('estudio');
             }}
+            initialSelectedCourse={pendingCourseForPensum}
+            onClearInitialCourse={() => setPendingCourseForPensum(null)}
           />
         )}
 

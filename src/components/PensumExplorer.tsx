@@ -86,6 +86,8 @@ interface PensumExplorerProps {
   onOpenArticle: (article: Article) => void;
   onOpenCourseForum: (courseName: string, area: AgronomyArea) => void;
   onStudyCourse: (course: Course) => void;
+  initialSelectedCourse?: Course | null;
+  onClearInitialCourse?: () => void;
 }
 
 function CourseIcon({ kind, size = 15 }: { kind: CourseIconKind; size?: number }) {
@@ -248,7 +250,9 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
   onAskAboutCourse,
   onOpenArticle,
   onOpenCourseForum,
-  onStudyCourse
+  onStudyCourse,
+  initialSelectedCourse,
+  onClearInitialCourse
 }) => {
   const [search, setSearch] = useState('');
   const [selectedCycle, setSelectedCycle] = useState<number>(0);
@@ -258,6 +262,16 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
 
   // Full-Page Course Workspace state (NO cramped popup modal!)
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
+
+  useEffect(() => {
+    if (initialSelectedCourse) {
+      setPreviewAllSemesters(true);
+      setActiveCourse(initialSelectedCourse);
+      setActiveModuleIdx(0);
+      setActiveSyllabusIdx(0);
+      onClearInitialCourse?.();
+    }
+  }, [initialSelectedCourse, onClearInitialCourse]);
   const [classroomTab, setClassroomTab] = useState<ClassroomTab>('temas');
   const [materialSubFilter, setMaterialSubFilter] = useState<'todos' | ResourceType>('todos');
 

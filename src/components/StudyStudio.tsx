@@ -96,9 +96,38 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
   const [quizIdx, setQuizIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [quizCorrect, setQuizCorrect] = useState(0);
-  const [missedQuizIds, setMissedQuizIds] = useState<string[]>([]);
+  const [missedQuizIds, setMissedQuizIds] = useState<string[]>(() => {
+    try {
+      const raw = window.localStorage.getItem('campoabierto_missed_quiz_v1');
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const [quizFinished, setQuizFinished] = useState(false);
-  const [bestQuizScore, setBestQuizScore] = useState(0);
+  const [bestQuizScore, setBestQuizScore] = useState<number>(() => {
+    try {
+      return Number(window.localStorage.getItem('campoabierto_best_quiz_v1') || '0');
+    } catch {
+      return 0;
+    }
+  });
+
+  React.useEffect(() => {
+    try {
+      window.localStorage.setItem('campoabierto_missed_quiz_v1', JSON.stringify(missedQuizIds));
+    } catch {
+      // ignore storage errors
+    }
+  }, [missedQuizIds]);
+
+  React.useEffect(() => {
+    try {
+      window.localStorage.setItem('campoabierto_best_quiz_v1', String(bestQuizScore));
+    } catch {
+      // ignore storage errors
+    }
+  }, [bestQuizScore]);
 
   // Socratic tutor state
   const [tutorIdx, setTutorIdx] = useState(0);
@@ -508,6 +537,46 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
               ))}
             </div>
           </div>
+        )}
+      </div>
+
+      {/* Progress, Badges & Mistake Review Strip */}
+      <div className="study-progress-strip" aria-label="Resumen de progreso y logros">
+        <div className="study-stat-pill">
+          <small>Tarjetas dominadas</small>
+          <strong>{masteredIds.size} / {cards.length}</strong>
+        </div>
+        <div className="study-stat-pill">
+          <small>Mejor puntaje</small>
+          <strong>{bestQuizScore}%</strong>
+        </div>
+        <div className="study-stat-pill">
+          <small>Pendientes de repaso</small>
+          <strong>{missedQuizIds.length}</strong>
+        </div>
+        <div className="study-badges-row">
+          <span className={`study-badge ${cards.length > 0 ? 'is-earned' : ''}`}>🌱 Semilla Curiosa</span>
+          <span className={`study-badge ${bestQuizScore >= 80 ? 'is-earned' : ''}`}>🏆 Dominio Técnico</span>
+          <span className={`study-badge ${bestQuizScore === 100 && missedQuizIds.length === 0 ? 'is-earned' : ''}`}>✨ Cero Errores</span>
+        </div>
+        {missedQuizIds.length > 0 && quizQuestions.some((q) => missedQuizIds.includes(q.id)) && (
+          <button
+            type="button"
+            className="btn btn-accent btn-sm"
+            onClick={() => {
+              const onlyMissed = quizQuestions.filter((q) => missedQuizIds.includes(q.id));
+              if (onlyMissed.length > 0) {
+                setQuizQuestions(onlyMissed);
+                setQuizIdx(0);
+                setSelectedOption(null);
+                setQuizCorrect(0);
+                setQuizFinished(false);
+                setMode('quiz');
+              }
+            }}
+          >
+            Repasar errores ({quizQuestions.filter((q) => missedQuizIds.includes(q.id)).length})
+          </button>
         )}
       </div>
 
