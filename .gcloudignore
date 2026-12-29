@@ -14,3 +14,14 @@ coverage/
 PROJECT.md
 TEST_INFRA.md
 TEST_READY.md
+chrbkybz7g-hash/
+.config/
+.bun/
+.cache/
+.agents/
+.gradle/
+.licenses/
+.local/
+.npm/
+.pyenv/
+
