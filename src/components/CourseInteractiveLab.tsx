@@ -525,6 +525,15 @@ export const CourseInteractiveLabModal: React.FC<CourseInteractiveLabModalProps>
   kind,
   courseName
 }) => {
+  React.useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
   const meta = LAB_META[kind];
 
@@ -544,7 +553,15 @@ export const CourseInteractiveLabModal: React.FC<CourseInteractiveLabModalProps>
                 : Compass;
 
   return (
-    <div className="chem-modal-backdrop" role="dialog" aria-modal="true" aria-label={meta.title}>
+    <div
+      className="chem-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={meta.title}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="chem-modal-panel">
         <header className="chem-modal-header">
           <div>

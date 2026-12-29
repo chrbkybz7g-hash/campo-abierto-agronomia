@@ -971,6 +971,8 @@ export function App() {
                 <img
                   src={siteConfig.heroImage || '/images/agro-guatemala-hero.jpg'}
                   alt="Cultivos en terrazas y cafetales en el altiplano de Guatemala al amanecer"
+                  fetchPriority="high"
+                  decoding="sync"
                 />
               </div>
             </section>
