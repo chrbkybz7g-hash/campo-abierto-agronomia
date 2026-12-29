@@ -4,6 +4,7 @@ import {
   Activity,
   BookOpen,
   CheckCircle2,
+  Download,
   Eye,
   FileEdit,
   ImagePlus,
@@ -1099,15 +1100,43 @@ export const AdminStudio: React.FC<AdminStudioProps> = ({
                 Estado de protecciones del servidor y registro histórico de cambios administrativos.
               </p>
             </div>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={loadAuditOverview}
-              disabled={auditLoading}
-            >
-              <RefreshCw size={14} />
-              {auditLoading ? 'Actualizando...' : 'Actualizar'}
-            </button>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => {
+                  const snapshot = {
+                    exportedAt: new Date().toISOString(),
+                    siteConfig,
+                    courses,
+                    courseOverrides,
+                    articles,
+                    questions,
+                    answers
+                  };
+                  const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `campoabierto-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                  showToast('Respaldo JSON descargado correctamente.');
+                }}
+              >
+                <Download size={14} />
+                Descargar respaldo JSON
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={loadAuditOverview}
+                disabled={auditLoading}
+              >
+                <RefreshCw size={14} />
+                {auditLoading ? 'Actualizando...' : 'Actualizar'}
+              </button>
+            </div>
           </div>
 
           <div className="admin-security-grid">
@@ -1126,6 +1155,14 @@ export const AdminStudio: React.FC<AdminStudioProps> = ({
             <div className="admin-sec-pill">
               <CheckCircle2 size={16} color="#15803d" />
               <span>Reglas Firestore + Admin Verificado</span>
+            </div>
+            <div className="admin-sec-pill">
+              <CheckCircle2 size={16} color="#15803d" />
+              <span>Sanitización de URLs y texto</span>
+            </div>
+            <div className="admin-sec-pill">
+              <CheckCircle2 size={16} color="#15803d" />
+              <span>Respaldo GitHub (campo-abierto-agronomia)</span>
             </div>
           </div>
 
