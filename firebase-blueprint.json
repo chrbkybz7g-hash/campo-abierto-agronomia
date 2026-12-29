@@ -1,0 +1,387 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Curso del Pensum UMG",
+      "description": "Curso oficial de la malla curricular de Ingeniería en Agronomía (UMG).",
+      "type": "object",
+      "properties": {
+        "cycle": {
+          "type": "integer",
+          "description": "Número de ciclo académico (1 a 10)."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Orden del curso dentro del ciclo (1 a 6)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Nombre oficial del curso.",
+          "maxLength": 140
+        },
+        "area": {
+          "type": "string",
+          "description": "Área temática agronómica.",
+          "maxLength": 60
+        },
+        "summary": {
+          "type": "string",
+          "description": "Resumen práctico de lo que aborda la materia.",
+          "maxLength": 500
+        }
+      },
+      "required": ["cycle", "order", "name", "area", "summary"]
+    },
+    "Article": {
+      "title": "Recurso Educativo de Agronomía",
+      "description": "Guía, video, documento, presentación o ejercicio con planteamiento de problema publicado en el portal.",
+      "type": "object",
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "description": "Formato del recurso: guia, video, documento, presentacion o ejercicio.",
+          "maxLength": 24
+        },
+        "title": {
+          "type": "string",
+          "description": "Título del recurso educativo.",
+          "maxLength": 140
+        },
+        "summary": {
+          "type": "string",
+          "description": "Resumen breve para tarjetas y vista previa.",
+          "maxLength": 320
+        },
+        "body": {
+          "type": "string",
+          "description": "Contenido completo de la guía o planteamiento del problema.",
+          "maxLength": 8000
+        },
+        "solutionSteps": {
+          "type": "string",
+          "description": "Solución paso a paso opcional para ejercicios y planteamiento de problemas.",
+          "maxLength": 4000
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Nivel sugerido opcional: Básico, Intermedio o Avanzado.",
+          "maxLength": 24
+        },
+        "resourceUrl": {
+          "type": "string",
+          "description": "Enlace HTTPS opcional a video (YouTube/Reel), documento PDF o presentación.",
+          "maxLength": 500
+        },
+        "area": {
+          "type": "string",
+          "description": "Área temática principal.",
+          "maxLength": 60
+        },
+        "cycle": {
+          "type": "integer",
+          "description": "Ciclo del pensum relacionado (0 si es general, 1 a 10 si corresponde a un ciclo)."
+        },
+        "courseName": {
+          "type": "string",
+          "description": "Curso del pensum UMG relacionado.",
+          "maxLength": 140
+        },
+        "instagramUrl": {
+          "type": "string",
+          "description": "Enlace opcional a publicación o reel de Instagram relacionado.",
+          "maxLength": 260
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Si es true, el recurso es visible públicamente."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del autor propietario del recurso.",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Nombre visible del autor.",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Fecha de creación en formato ISO-8601.",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Fecha de última actualización en formato ISO-8601.",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "body",
+        "area",
+        "cycle",
+        "published",
+        "ownerId",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Question": {
+      "title": "Tema de Foro o Consulta",
+      "description": "Pregunta o tema de debate de agronomía publicado en los foros por curso o comunidad.",
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "description": "Título breve de la duda o tema de foro.",
+          "maxLength": 140
+        },
+        "details": {
+          "type": "string",
+          "description": "Descripción de la consulta, cultivo, ejercicio o problema observado.",
+          "maxLength": 1500
+        },
+        "area": {
+          "type": "string",
+          "description": "Área temática relacionada.",
+          "maxLength": 60
+        },
+        "courseName": {
+          "type": "string",
+          "description": "Curso del pensum UMG relacionado (opcional).",
+          "maxLength": 140
+        },
+        "crop": {
+          "type": "string",
+          "description": "Cultivo o tema específico (opcional).",
+          "maxLength": 80
+        },
+        "instagramHandle": {
+          "type": "string",
+          "description": "Usuario opcional de Instagram para seguimiento.",
+          "maxLength": 60
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Si es true, la consulta es visible en el foro público."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID de quien envió la consulta.",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Nombre visible de quien consulta.",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Fecha de creación en formato ISO-8601.",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "topic",
+        "details",
+        "area",
+        "isPublic",
+        "ownerId",
+        "authorName",
+        "createdAt"
+      ]
+    },
+    "Answer": {
+      "title": "Respuesta de Foro",
+      "description": "Respuesta técnica o educativa publicada en un tema de foro.",
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "description": "ID del documento en questions al que responde.",
+          "maxLength": 128
+        },
+        "body": {
+          "type": "string",
+          "description": "Texto de la respuesta técnica o educativa.",
+          "maxLength": 2000
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del autor de la respuesta.",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Nombre visible de quien responde.",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Fecha de creación en formato ISO-8601.",
+          "maxLength": 40
+        }
+      },
+      "required": ["questionId", "body", "ownerId", "authorName", "createdAt"]
+    },
+    "Calculation": {
+      "title": "Cálculo Guardado",
+      "description": "Registro privado de un cálculo de fertilización NPK o riego guardado en la bitácora del usuario.",
+      "type": "object",
+      "properties": {
+        "toolType": {
+          "type": "string",
+          "description": "Tipo de calculadora: fertilization o irrigation.",
+          "maxLength": 30
+        },
+        "label": {
+          "type": "string",
+          "description": "Nombre descriptivo de la parcela o cálculo.",
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "description": "Resumen legible del resultado obtenido.",
+          "maxLength": 500
+        },
+        "crop": {
+          "type": "string",
+          "description": "Cultivo evaluado.",
+          "maxLength": 80
+        },
+        "areaHa": {
+          "type": "number",
+          "description": "Área equivalente en hectáreas."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del propietario del cálculo.",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Fecha de registro en formato ISO-8601.",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "toolType",
+        "label",
+        "summary",
+        "crop",
+        "areaHa",
+        "ownerId",
+        "createdAt"
+      ]
+    },
+    "StudyDeck": {
+      "title": "Mazo de Estudio (Flashcards y Quiz)",
+      "description": "Mazo interactivo de tarjetas de memoria y progreso de estudio creado por el estudiante a partir de cursos o documentos.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Título del mazo de estudio.",
+          "maxLength": 140
+        },
+        "area": {
+          "type": "string",
+          "description": "Área temática agronómica.",
+          "maxLength": 60
+        },
+        "courseName": {
+          "type": "string",
+          "description": "Curso del pensum UMG relacionado (opcional).",
+          "maxLength": 140
+        },
+        "sourceTitle": {
+          "type": "string",
+          "description": "Documento o apunte fuente (opcional).",
+          "maxLength": 160
+        },
+        "cardsJson": {
+          "type": "string",
+          "description": "Tarjetas serializadas en JSON compacto.",
+          "maxLength": 16000
+        },
+        "cardCount": {
+          "type": "integer",
+          "description": "Cantidad de tarjetas en el mazo (1 a 40)."
+        },
+        "masteredCount": {
+          "type": "integer",
+          "description": "Tarjetas dominadas por el estudiante (0 a cardCount)."
+        },
+        "quizBestScore": {
+          "type": "integer",
+          "description": "Mejor calificación porcentual obtenida en el quiz (0 a 100)."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Si es true, otros estudiantes pueden estudiar el mazo."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del propietario del mazo.",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Nombre visible del creador.",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Fecha de creación ISO-8601.",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Fecha de actualización ISO-8601.",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "title",
+        "area",
+        "cardsJson",
+        "cardCount",
+        "masteredCount",
+        "quizBestScore",
+        "isPublic",
+        "ownerId",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Catálogo oficial de los 60 cursos del pensum de Ingeniería en Agronomía UMG (solo lectura para clientes; inicializado por el servidor)."
+    },
+    "/articles/{articleId}": {
+      "schema": "Article",
+      "description": "Recursos educativos de agronomía: guías, videos, documentos, presentaciones y ejercicios (públicos si published=true; edición y borradores solo para el autor propietario)."
+    },
+    "/questions/{questionId}": {
+      "schema": "Question",
+      "description": "Foros por curso y consultas de agronomía de visitantes e Instagram (visibles si isPublic=true; creación y edición solo del autor autenticado)."
+    },
+    "/answers/{answerId}": {
+      "schema": "Answer",
+      "description": "Respuestas a los temas del foro (lectura pública; creación y borrado solo del autor autenticado)."
+    },
+    "/calculations/{calcId}": {
+      "schema": "Calculation",
+      "description": "Bitácora privada de cálculos de fertilización NPK y lámina de riego por usuario autenticado."
+    },
+    "/studyDecks/{deckId}": {
+      "schema": "StudyDeck",
+      "description": "Mazos de estudio estilo Flashka (tarjetas de memoria y progreso de quiz) creados por estudiantes."
+    }
+  }
+}

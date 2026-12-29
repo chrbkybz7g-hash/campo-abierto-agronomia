@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b2d1b"/>
+      <stop offset="100%" stop-color="#1e160d"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="72%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#d9a45b" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#d9a45b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#d9a45b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="20%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="#87d6a5" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#87d6a5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7cc86"/>
+      <stop offset="100%" stop-color="#87d6a5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  
+        <g opacity="0.14" stroke="#f7cc86" fill="none" stroke-width="1.4">
+          <path d="M-40 160 Q 220 90 480 180 T 1040 140 T 1260 210"/>
+          <path d="M-40 230 Q 260 150 520 250 T 1060 200 T 1260 290"/>
+          <path d="M-40 310 Q 240 240 540 330 T 1020 280 T 1260 370"/>
+          <path d="M-40 400 Q 280 330 560 410 T 1060 360 T 1260 450"/>
+          <path d="M-40 500 Q 300 430 620 510 T 1080 460 T 1260 540"/>
+        </g>
+  <!-- Subtle architectural frame -->
+  <rect x="28" y="28" width="1144" height="619" rx="18" fill="none" stroke="#f7cc86" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g transform="translate(620, 95)">
+          <!-- Topographic contour rings + compass rose -->
+          <ellipse cx="265" cy="245" rx="220" ry="150" fill="none" stroke="#f7cc86" stroke-width="2.5" stroke-opacity="0.55"/>
+          <ellipse cx="275" cy="240" rx="165" ry="110" fill="none" stroke="#f7cc86" stroke-width="3" stroke-opacity="0.72"/>
+          <ellipse cx="282" cy="235" rx="108" ry="72" fill="rgba(247,204,134,0.12)" stroke="#87d6a5" stroke-width="3.5"/>
+          <ellipse cx="288" cy="232" rx="50" ry="34" fill="rgba(135,214,165,0.22)" stroke="#87d6a5" stroke-width="3"/>
+          <circle cx="288" cy="232" r="7" fill="#f7cc86"/>
+          <!-- Compass -->
+          <g transform="translate(95, 110)">
+            <circle cx="0" cy="0" r="46" fill="rgba(0,0,0,0.25)" stroke="#f7cc86" stroke-width="2.5"/>
+            <polygon points="0,-36 10,0 0,36 -10,0" fill="#f7cc86"/>
+            <polygon points="-36,0 0,-10 36,0 0,10" fill="#87d6a5" fill-opacity="0.8"/>
+          </g>
+        </g>
+</svg>

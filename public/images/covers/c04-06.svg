@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#173342"/>
+      <stop offset="100%" stop-color="#0b1a24"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="72%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#45c4b0" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#45c4b0" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#45c4b0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="20%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="#f5d376" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f5d376" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7af2de"/>
+      <stop offset="100%" stop-color="#f5d376"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  <g opacity="0.11" stroke="#7af2de" stroke-width="1"><line x1="60" y1="0" x2="60" y2="675"/><line x1="120" y1="0" x2="120" y2="675"/><line x1="180" y1="0" x2="180" y2="675"/><line x1="240" y1="0" x2="240" y2="675"/><line x1="300" y1="0" x2="300" y2="675"/><line x1="360" y1="0" x2="360" y2="675"/><line x1="420" y1="0" x2="420" y2="675"/><line x1="480" y1="0" x2="480" y2="675"/><line x1="540" y1="0" x2="540" y2="675"/><line x1="600" y1="0" x2="600" y2="675"/><line x1="660" y1="0" x2="660" y2="675"/><line x1="720" y1="0" x2="720" y2="675"/><line x1="780" y1="0" x2="780" y2="675"/><line x1="840" y1="0" x2="840" y2="675"/><line x1="900" y1="0" x2="900" y2="675"/><line x1="960" y1="0" x2="960" y2="675"/><line x1="1020" y1="0" x2="1020" y2="675"/><line x1="1080" y1="0" x2="1080" y2="675"/><line x1="1140" y1="0" x2="1140" y2="675"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/><line x1="0" y1="540" x2="1200" y2="540"/><line x1="0" y1="600" x2="1200" y2="600"/><line x1="0" y1="660" x2="1200" y2="660"/></g>
+  <!-- Subtle architectural frame -->
+  <rect x="28" y="28" width="1144" height="619" rx="18" fill="none" stroke="#7af2de" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g transform="translate(630, 100)">
+          <!-- Stacked isometric GIS layers -->
+          <polygon points="240,60 470,150 240,240 10,150" fill="rgba(122,242,222,0.22)" stroke="#7af2de" stroke-width="3.5"/>
+          <polygon points="240,155 470,245 240,335 10,245" fill="rgba(245,211,118,0.18)" stroke="#f5d376" stroke-width="3.5"/>
+          <polygon points="240,250 470,340 240,430 10,340" fill="rgba(122,242,222,0.12)" stroke="#7af2de" stroke-width="3.5"/>
+          <!-- Map pin on top layer -->
+          <circle cx="240" cy="145" r="14" fill="#f5d376"/>
+          <circle cx="240" cy="145" r="34" fill="none" stroke="#f5d376" stroke-width="2.5" stroke-dasharray="6 5"/>
+        </g>
+</svg>

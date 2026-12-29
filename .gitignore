@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+.gemini/
+upload/
+.firebase/
+__pycache__/
+*.pyc
+.antigravity*

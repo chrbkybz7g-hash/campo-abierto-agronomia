@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#293d1c"/>
+      <stop offset="100%" stop-color="#14210f"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="72%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#a3d96c" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#a3d96c" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#a3d96c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="20%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="#f2bc6b" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f2bc6b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c6f28a"/>
+      <stop offset="100%" stop-color="#f2bc6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  
+        <g opacity="0.14" stroke="#c6f28a" fill="none" stroke-width="1.4">
+          <path d="M-40 160 Q 220 90 480 180 T 1040 140 T 1260 210"/>
+          <path d="M-40 230 Q 260 150 520 250 T 1060 200 T 1260 290"/>
+          <path d="M-40 310 Q 240 240 540 330 T 1020 280 T 1260 370"/>
+          <path d="M-40 400 Q 280 330 560 410 T 1060 360 T 1260 450"/>
+          <path d="M-40 500 Q 300 430 620 510 T 1080 460 T 1260 540"/>
+        </g>
+  <!-- Subtle architectural frame -->
+  <rect x="28" y="28" width="1144" height="619" rx="18" fill="none" stroke="#c6f28a" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g transform="translate(560, 110)">
+          <!-- Terraced field furrows & young shoots -->
+          <path d="M20 390 Q240 280 560 360" fill="none" stroke="#c6f28a" stroke-width="5" stroke-opacity="0.75"/>
+          <path d="M60 320 Q260 220 540 290" fill="none" stroke="#c6f28a" stroke-width="4" stroke-opacity="0.6"/>
+          <path d="M100 250 Q280 165 520 225" fill="none" stroke="#f2bc6b" stroke-width="3.5" stroke-opacity="0.55"/>
+          <g fill="#c6f28a">
+            <path d="M220 245 C220 190 265 170 280 175 C270 215 245 245 220 245 Z"/>
+            <path d="M220 245 C215 190 168 175 155 185 C172 222 195 245 220 245 Z" fill="#f2bc6b"/>
+            <path d="M370 205 C370 155 415 135 430 140 C420 178 395 205 370 205 Z"/>
+            <path d="M370 205 C365 155 322 142 308 152 C325 186 345 205 370 205 Z" fill="#f2bc6b"/>
+          </g>
+          <!-- Field notebook grid card -->
+          <rect x="330" y="30" width="210" height="125" rx="14" fill="rgba(255,255,255,0.08)" stroke="#f2bc6b" stroke-width="2"/>
+          <line x1="355" y1="68" x2="510" y2="68" stroke="#c6f28a" stroke-width="3"/>
+          <line x1="355" y1="98" x2="480" y2="98" stroke="#fff" stroke-opacity="0.5" stroke-width="2.5"/>
+          <line x1="355" y1="126" x2="450" y2="126" stroke="#fff" stroke-opacity="0.4" stroke-width="2.5"/>
+        </g>
+</svg>

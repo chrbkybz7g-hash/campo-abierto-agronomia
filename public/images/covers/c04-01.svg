@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#103a4a"/>
+      <stop offset="100%" stop-color="#071d26"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="72%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#3db8d9" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#3db8d9" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#3db8d9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="20%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="#98e8b0" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#98e8b0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7ce8ff"/>
+      <stop offset="100%" stop-color="#98e8b0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  
+        <g opacity="0.14" stroke="#7ce8ff" fill="none" stroke-width="1.4">
+          <path d="M-40 160 Q 220 90 480 180 T 1040 140 T 1260 210"/>
+          <path d="M-40 230 Q 260 150 520 250 T 1060 200 T 1260 290"/>
+          <path d="M-40 310 Q 240 240 540 330 T 1020 280 T 1260 370"/>
+          <path d="M-40 400 Q 280 330 560 410 T 1060 360 T 1260 450"/>
+          <path d="M-40 500 Q 300 430 620 510 T 1080 460 T 1260 540"/>
+        </g>
+  <!-- Subtle architectural frame -->
+  <rect x="28" y="28" width="1144" height="619" rx="18" fill="none" stroke="#7ce8ff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g transform="translate(590, 95)">
+          <!-- Watershed mountains + river hydrograph -->
+          <path d="M30 290 L165 110 L270 220 L385 80 L530 290 Z" fill="rgba(124,232,255,0.14)" stroke="#7ce8ff" stroke-width="3.5"/>
+          <path d="M270 220 Q290 290 230 340 T340 430" fill="none" stroke="#7ce8ff" stroke-width="9" stroke-linecap="round"/>
+          <path d="M165 110 Q195 190 250 255" fill="none" stroke="#98e8b0" stroke-width="4" stroke-dasharray="8 6"/>
+          <path d="M385 80 Q345 160 280 235" fill="none" stroke="#98e8b0" stroke-width="4" stroke-dasharray="8 6"/>
+          <!-- Hydrograph peak -->
+          <path d="M55 425 L165 425 Q235 425 270 330 Q305 425 490 425" fill="none" stroke="#98e8b0" stroke-width="4.5"/>
+        </g>
+</svg>

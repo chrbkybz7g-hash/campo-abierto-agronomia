@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#143d2b"/>
+      <stop offset="100%" stop-color="#092016"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="72%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#4fd98c" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#4fd98c" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#4fd98c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="20%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="#7ce2ff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#7ce2ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8cf7ba"/>
+      <stop offset="100%" stop-color="#7ce2ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  
+        <g opacity="0.14" stroke="#8cf7ba" fill="none" stroke-width="1.4">
+          <path d="M-40 160 Q 220 90 480 180 T 1040 140 T 1260 210"/>
+          <path d="M-40 230 Q 260 150 520 250 T 1060 200 T 1260 290"/>
+          <path d="M-40 310 Q 240 240 540 330 T 1020 280 T 1260 370"/>
+          <path d="M-40 400 Q 280 330 560 410 T 1060 360 T 1260 450"/>
+          <path d="M-40 500 Q 300 430 620 510 T 1080 460 T 1260 540"/>
+        </g>
+  <!-- Subtle architectural frame -->
+  <rect x="28" y="28" width="1144" height="619" rx="18" fill="none" stroke="#8cf7ba" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g transform="translate(790, 315)">
+          <!-- Climate-smart agriculture carbon cycle globe -->
+          <circle cx="0" cy="0" r="158" fill="rgba(140,247,186,0.12)" stroke="#8cf7ba" stroke-width="4.5"/>
+          <path d="M-125 -45 A140 140 0 0 1 125 -45" fill="none" stroke="#7ce2ff" stroke-width="5" stroke-dasharray="14 8"/>
+          <path d="M125 45 A140 140 0 0 1 -125 45" fill="none" stroke="#8cf7ba" stroke-width="5"/>
+          <path d="M0 95 L0 -75" stroke="#8cf7ba" stroke-width="8" stroke-linecap="round"/>
+          <path d="M0 -15 C68 -45 95 -105 62 -125 C22 -102 6 -55 0 -15 Z" fill="#8cf7ba"/>
+          <path d="M0 15 C-68 -15 -95 -75 -62 -95 C-22 -72 -6 -25 0 15 Z" fill="#7ce2ff"/>
+        </g>
+</svg>

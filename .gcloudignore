@@ -1,0 +1,16 @@
+.git/
+.gitignore
+.env
+.env.*
+.gemini/
+.vscode/
+upload/
+tests/
+*.log
+*.tsbuildinfo
+*.map
+*.d.ts
+coverage/
+PROJECT.md
+TEST_INFRA.md
+TEST_READY.md

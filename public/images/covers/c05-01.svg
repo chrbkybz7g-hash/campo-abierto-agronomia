@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#382d16"/>
+      <stop offset="100%" stop-color="#1c160a"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="72%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#e6b44c" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#e6b44c" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#e6b44c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="20%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="#8ae0a7" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#8ae0a7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fad97f"/>
+      <stop offset="100%" stop-color="#8ae0a7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  <g opacity="0.11" stroke="#fad97f" stroke-width="1"><line x1="60" y1="0" x2="60" y2="675"/><line x1="120" y1="0" x2="120" y2="675"/><line x1="180" y1="0" x2="180" y2="675"/><line x1="240" y1="0" x2="240" y2="675"/><line x1="300" y1="0" x2="300" y2="675"/><line x1="360" y1="0" x2="360" y2="675"/><line x1="420" y1="0" x2="420" y2="675"/><line x1="480" y1="0" x2="480" y2="675"/><line x1="540" y1="0" x2="540" y2="675"/><line x1="600" y1="0" x2="600" y2="675"/><line x1="660" y1="0" x2="660" y2="675"/><line x1="720" y1="0" x2="720" y2="675"/><line x1="780" y1="0" x2="780" y2="675"/><line x1="840" y1="0" x2="840" y2="675"/><line x1="900" y1="0" x2="900" y2="675"/><line x1="960" y1="0" x2="960" y2="675"/><line x1="1020" y1="0" x2="1020" y2="675"/><line x1="1080" y1="0" x2="1080" y2="675"/><line x1="1140" y1="0" x2="1140" y2="675"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/><line x1="0" y1="540" x2="1200" y2="540"/><line x1="0" y1="600" x2="1200" y2="600"/><line x1="0" y1="660" x2="1200" y2="660"/></g>
+  <!-- Subtle architectural frame -->
+  <rect x="28" y="28" width="1144" height="619" rx="18" fill="none" stroke="#fad97f" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g transform="translate(600, 115)">
+          <!-- Supply & Demand X + harvest growth bars -->
+          <rect x="65" y="290" width="54" height="90" rx="6" fill="rgba(138,224,167,0.28)" stroke="#8ae0a7" stroke-width="2"/>
+          <rect x="145" y="235" width="54" height="145" rx="6" fill="rgba(138,224,167,0.34)" stroke="#8ae0a7" stroke-width="2"/>
+          <rect x="225" y="180" width="54" height="200" rx="6" fill="rgba(250,217,127,0.32)" stroke="#fad97f" stroke-width="2"/>
+          <rect x="305" y="125" width="54" height="255" rx="6" fill="rgba(250,217,127,0.4)" stroke="#fad97f" stroke-width="2"/>
+          <line x1="40" y1="380" x2="490" y2="380" stroke="#fad97f" stroke-width="3.5"/>
+          <line x1="60" y1="90" x2="460" y2="345" stroke="#f59b7a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="60" y1="345" x2="460" y2="90" stroke="#8ae0a7" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="260" cy="217" r="14" fill="#fad97f"/>
+        </g>
+</svg>
