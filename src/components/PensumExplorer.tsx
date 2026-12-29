@@ -18,6 +18,7 @@ import {
   Compass,
   Cpu,
   Droplets,
+  ExternalLink,
   Eye,
   FileText,
   FlaskConical,
@@ -30,6 +31,7 @@ import {
   Maximize2,
   MessageCircleQuestion,
   PenSquare,
+  Printer,
   PlayCircle,
   Presentation,
   RotateCcw,
@@ -70,6 +72,7 @@ import {
 } from '../progressiveCourses';
 import { COURSE_SYLLABUS } from '../../course-syllabus-data.js';
 import { buildBundleForCourseOrArticle } from '../studyEngine';
+import { pickReferencesForCourse } from '../data/scientificReferences';
 
 interface PensumExplorerProps {
   courses: Course[];
@@ -578,6 +581,15 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
                 {getCourseLabButtonLabel(courseLabKind)}
               </button>
             )}
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm no-print"
+              onClick={() => window.print()}
+              title="Imprimir o guardar este módulo como PDF"
+            >
+              <Printer size={14} />
+              Imprimir ficha
+            </button>
             {isAdmin && onAdminEditCourse && (
               <button
                 type="button"
@@ -1157,6 +1169,29 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
               </section>
                 );
               })()}
+
+              {/* 9. Verified Scientific Literature (Europe PMC Open Access) */}
+              <section className="lesson-block sci-refs-card" aria-label="Literatura científica verificada">
+                <h3 className="lesson-section-title">
+                  <BookOpen size={18} /> Literatura Científica Verificada (Europe PMC · Acceso Abierto)
+                </h3>
+                <div className="sci-refs-list">
+                  {pickReferencesForCourse(activeCourse.name, activeCourse.area).map((refItem) => (
+                    <div key={refItem.id} className="sci-ref-item">
+                      <span className="gt-zone-kicker">{refItem.topicTag}</span>
+                      <p>{refItem.apaCitation}</p>
+                      <div className="sci-ref-links no-print">
+                        <a href={refItem.europePmcUrl} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink size={13} /> Leer en Europe PMC
+                        </a>
+                        <a href={refItem.doiUrl} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink size={13} /> Ver DOI
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
 
               {/* Bottom Module Navigation Bar */}
               <footer className="lesson-footer-nav">
