@@ -1698,6 +1698,144 @@ NO necesitas bomba (ahorras combustible o energía eléctrica). Al contrario, co
     createdAt: '2026-12-20T15:40:00.000Z',
     updatedAt: '2026-12-20T15:40:00.000Z'
   },
+  {
+    id: 'cur-c04-agrohidrologia-presentacion',
+    resourceType: 'presentacion',
+    difficulty: 'Intermedio',
+    resourceUrl: '/materials/cur-c04-agrohidrologia-presentacion.pptx',
+    solutionSteps: '',
+    title: 'Presentación: Agrohidrología — Cuencas, Aforo y Balance Hídrico (10 Diapositivas)',
+    summary: 'Diapositivas 16:9 descargables (.pptx) con ilustraciones científicas sobre balance hídrico, infiltración, Método Racional, ETc y aforo.',
+    body: `DIAPOSITIVA 1 — Ciclo hidrológico en la cuenca agrícola
+Balance P = ET + Q + ΔS + I en microcuencas rurales y regulación de nacimientos en cabeceras boscosas.
+
+DIAPOSITIVA 2 — Precipitación efectiva e intensidad de lluvia
+Uso de pluviómetros de finca y fórmula USDA para descontar escorrentía en aguaceros tropicales.
+
+DIAPOSITIVA 3 — Infiltración, percolación y humedad del suelo
+Modelo de Kostiakov I(t) = k·tⁿ, pruebas de doble anillo y diferencia entre capacidad de campo y PMP.
+
+DIAPOSITIVA 4 — Escorrentía superficial y Método Racional
+Cálculo de caudal pico Q = (C·i·A) ÷ 360 para dimensionar canales de guardia y reservorios sin desbordes.
+
+DIAPOSITIVA 5 — Evapotranspiración (ETo y ETc) en cultivos
+Aplicación de ETc = ETo · Kc por etapa fenológica en maíz, tomate y café en Guatemala.
+
+DIAPOSITIVA 6 — Aforo de ríos, canales y nacimientos
+Método volumétrico y vertederos triangulares/trapezoidales (Q = 1.84·L·H^1.5) en época seca.
+
+DIAPOSITIVA 7 — Cosecha de agua de lluvia y reservorios
+Captación en techos de invernadero (V = A·P·η), desarenadores y reservorios con geomembrana HDPE.
+
+DIAPOSITIVA 8 — Gestión integrada del agua en finca
+Cálculo de área regable máxima en estiaje y ganancia de cobertura al pasar de gravedad a goteo.`,
+    area: 'Agua y Clima',
+    cycle: 4,
+    courseName: 'Agrohidrología',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T20:11:00.000Z',
+    updatedAt: '2026-12-29T20:11:00.000Z'
+  },
+  {
+    id: 'cur-c04-agrohidrologia-manual',
+    resourceType: 'documento',
+    difficulty: 'Intermedio',
+    resourceUrl: '/materials/cur-c04-agrohidrologia-manual.pdf',
+    solutionSteps: '',
+    title: 'Manual Científico de Agrohidrología: Balance, Aforo y Reservorios (4 páginas)',
+    summary: 'Manual descargable en PDF con ecuaciones de balance hídrico, infiltración, Método Racional, ETc, aforos y cosecha de lluvia.',
+    body: `MANUAL CIENTÍFICO — AGROHIDROLOGÍA
+
+1. Módulo 1: El ciclo hidrológico y balance P = ET + Q + ΔS + I en microcuencas.
+2. Módulo 2: Precipitación efectiva (USDA) e intensidad de lluvia en finca.
+3. Módulo 3: Infiltración (Kostiakov), capacidad de campo y agua fácilmente aprovechable.
+4. Módulo 4: Escorrentía superficial y Método Racional Q = (C·i·A) ÷ 360.
+5. Módulo 5: Evapotranspiración de referencia (ETo) y demanda del cultivo (ETc = ETo · Kc).
+6. Módulo 6: Aforo volumétrico y vertederos en canales y nacimientos de estiaje.
+7. Módulo 7: Cosecha de agua de lluvia en techos y diseño de reservorios HDPE.
+8. Módulo 8: Gestión integrada y cálculo de área regable máxima por eficiencia de riego.`,
+    area: 'Agua y Clima',
+    cycle: 4,
+    courseName: 'Agrohidrología',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T20:11:00.000Z',
+    updatedAt: '2026-12-29T20:11:00.000Z'
+  },
+  {
+    id: 'cur-c04-ecologia-presentacion',
+    resourceType: 'presentacion',
+    difficulty: 'Básico',
+    resourceUrl: '/materials/cur-c04-ecologia-presentacion.pptx',
+    solutionSteps: '',
+    title: 'Presentación: Ecología General — Agroecosistemas y Redes Tróficas (10 Diapositivas)',
+    summary: 'Diapositivas 16:9 descargables (.pptx) con ilustraciones de agroforestería, redes tróficas, ciclos biogeoquímicos y milpa.',
+    body: `DIAPOSITIVA 1 — Ecosistemas y agroecosistemas tropicales
+Productividad primaria neta (PPN = PPB − R) y estabilidad en sistemas agroforestales de café con sombra.
+
+DIAPOSITIVA 2 — Factores abióticos y Ley de Tolerancia
+Ley del Mínimo de Liebig y rangos térmicos e hídricos óptimos para cultivos en Guatemala.
+
+DIAPOSITIVA 3 — Flujo de energía y pirámides tróficas
+Regla del 10% de Lindeman y conservación de enemigos naturales (mariquitas, crisopas, parasitoides).
+
+DIAPOSITIVA 4 — Ciclos biogeoquímicos en el agroecosistema
+Ciclos de carbono, fósforo y fijación biológica de nitrógeno con abonos verdes (Mucuna, Crotalaria).
+
+DIAPOSITIVA 5 — Dinámica poblacional y capacidad de carga
+Modelo logístico dN/dt = r·N·(1 − N/K) y diferencia entre plagas estrategas r y especies K.
+
+DIAPOSITIVA 6 — Interacciones biológicas: simbiosis y competencia
+Mutualismo, parasitismo, alelopatía y cálculo del Índice Equivalente de Tierra (IER) en la milpa.
+
+DIAPOSITIVA 7 — Sucesión ecológica y restauración de suelos
+Índice de Shannon-Wiener (H') y uso de especies pioneras y barreras vivas en laderas.
+
+DIAPOSITIVA 8 — Agroecología y conservación de biodiversidad
+Diseño de bordes florales, corredores riparios y coberturas vivas para resiliencia climática.`,
+    area: 'Agua y Clima',
+    cycle: 4,
+    courseName: 'Ecología General',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T20:11:00.000Z',
+    updatedAt: '2026-12-29T20:11:00.000Z'
+  },
+  {
+    id: 'cur-c04-ecologia-manual',
+    resourceType: 'documento',
+    difficulty: 'Básico',
+    resourceUrl: '/materials/cur-c04-ecologia-manual.pdf',
+    solutionSteps: '',
+    title: 'Manual Científico de Ecología General: Agroecosistemas y Biodiversidad (4 páginas)',
+    summary: 'Manual descargable en PDF sobre flujo de energía, ciclos C/N/P, dinámica poblacional, IER en milpa y restauración ecológica.',
+    body: `MANUAL CIENTÍFICO — ECOLOGÍA GENERAL
+
+1. Módulo 1: Ecosistemas, agroecosistemas y productividad primaria neta (PPN).
+2. Módulo 2: Factores abióticos, Ley del Mínimo de Liebig y tolerancia ecológica.
+3. Módulo 3: Flujo de energía, regla del 10% y control biológico en redes tróficas.
+4. Módulo 4: Ciclos biogeoquímicos (C, N, P) y fijación simbiótica de nitrógeno.
+5. Módulo 5: Crecimiento logístico, capacidad de carga K y estrategas r vs. K.
+6. Módulo 6: Simbiosis, alelopatía e Índice Equivalente de Tierra (IER) en policultivos.
+7. Módulo 7: Sucesión ecológica, índice de Shannon-Wiener y restauración de laderas.
+8. Módulo 8: Agroecología, corredores biológicos y biodiversidad funcional en finca.`,
+    area: 'Agua y Clima',
+    cycle: 4,
+    courseName: 'Ecología General',
+    instagramUrl: '',
+    published: true,
+    ownerId: 'system_seed',
+    authorName: 'Equipo Agroestudiante',
+    createdAt: '2026-12-29T20:11:00.000Z',
+    updatedAt: '2026-12-29T20:11:00.000Z'
+  },
 
   // 5.° Ciclo
   {
