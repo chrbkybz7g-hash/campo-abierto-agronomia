@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { BookmarkPlus, Droplets, Scale, Sprout, Trash2 } from 'lucide-react';
+import { BookmarkPlus, Compass, Droplets, Scale, Sprout, Trash2 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { Calculation } from '../types';
+import { GuatemalaLifeZonesMap } from './GuatemalaLifeZonesMap';
 
 interface FieldToolsProps {
   user: User | null;
@@ -64,7 +65,7 @@ export const FieldTools: React.FC<FieldToolsProps> = ({
   onSaveCalculation,
   onDeleteCalculation
 }) => {
-  const [subTool, setSubTool] = useState<'npk' | 'riego' | 'conversor'>('npk');
+  const [subTool, setSubTool] = useState<'npk' | 'riego' | 'conversor' | 'zonas'>('npk');
   const [saving, setSaving] = useState(false);
 
   // NPK state
@@ -254,6 +255,15 @@ export const FieldTools: React.FC<FieldToolsProps> = ({
         >
           <Scale size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
           Conversor GT y Bomba
+        </button>
+        <button
+          id="tool-tab-zonas"
+          type="button"
+          className={`filter-chip ${subTool === 'zonas' ? 'active' : ''}`}
+          onClick={() => setSubTool('zonas')}
+        >
+          <Compass size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+          Zonas de Vida GT
         </button>
       </div>
 
@@ -717,6 +727,8 @@ export const FieldTools: React.FC<FieldToolsProps> = ({
           </div>
         </div>
       )}
+
+      {subTool === 'zonas' && <GuatemalaLifeZonesMap />}
 
       <div className="saved-log">
         <h3>Mi bitácora de cálculos guardados</h3>
