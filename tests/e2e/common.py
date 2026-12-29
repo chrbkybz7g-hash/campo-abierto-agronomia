@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 import zlib
 
-REPO_ROOT = Path("/home/antigravity")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 BUN_BIN = "/usr/local/bun/bin/bun"
 NODE_BIN = shutil.which("node") or "/opt/nvm/current/bin/node"
 
