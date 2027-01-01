@@ -5464,10 +5464,216 @@ body {
   text-decoration: underline;
 }
 
+/* Creator Credits Card & Global Site Footer */
+.main-wrap {
+  padding-bottom: 2.5rem;
+}
+
+.creator-credits-card {
+  margin-top: 2.25rem;
+  padding: 1.55rem 1.7rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--accent-leaf);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.creator-credits-main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.creator-credits-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(46, 107, 72, 0.12);
+  color: var(--accent-leaf);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.65rem;
+}
+
+.creator-credits-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.creator-credits-role {
+  margin: 0 0 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+}
+
+.creator-credits-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+.creator-credits-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.site-footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.45rem 1.35rem 2.5rem;
+  border-top: 1px solid var(--border-soft);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  box-sizing: border-box;
+}
+
+.site-footer-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.15rem 1.75rem;
+}
+
+.site-footer-brand {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.site-footer-brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.site-footer-mission {
+  margin: 0 0 0.35rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.site-footer-credit {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: 0.86rem;
+}
+
+.site-footer-credit strong {
+  color: var(--accent-leaf);
+}
+
+.site-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.95rem;
+  align-items: center;
+}
+
+.site-footer-link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0.15rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color 0.18s ease;
+}
+
+.site-footer-link:hover,
+.site-footer-link:focus-visible {
+  color: var(--accent-leaf);
+  text-decoration: underline;
+}
+
+:root[data-theme='dark'] .creator-credits-card {
+  background: #17231d;
+  border-color: var(--border-soft);
+  border-left-color: #6bc28c;
+}
+
+:root[data-theme='dark'] .creator-credits-kicker {
+  background: rgba(107, 194, 140, 0.16);
+  color: #8ce0aa;
+}
+
+:root[data-theme='dark'] .creator-credits-title,
+:root[data-theme='dark'] .site-footer-brand-title,
+:root[data-theme='dark'] .site-footer-credit {
+  color: var(--ink-primary);
+}
+
+:root[data-theme='dark'] .creator-credits-role {
+  color: #f0a175;
+}
+
+:root[data-theme='dark'] .site-footer-credit strong {
+  color: #8ce0aa;
+}
+
+@media (max-width: 900px) {
+  .main-wrap {
+    padding-bottom: 2rem;
+  }
+
+  .site-footer {
+    padding: 1.25rem 1.05rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 768px) {
+  .creator-credits-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.25rem 1.15rem;
+    gap: 1.05rem;
+  }
+
+  .creator-credits-actions {
+    width: 100%;
+  }
+
+  .creator-credits-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .site-footer-inner {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+}
+
 /* Clean Study-Sheet Print Mode */
 @media print {
   .site-header,
   .mobile-bottom-nav,
+  .site-footer,
+  .creator-credits-card,
   .admin-preview-bar,
   .workspace-topbar,
   .workspace-sidebar,

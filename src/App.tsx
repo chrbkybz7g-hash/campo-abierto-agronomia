@@ -1223,6 +1223,60 @@ export function App() {
                 </>
               )}
             </section>
+
+            <section
+              id="creator-credits-section"
+              className="creator-credits-card"
+              aria-labelledby="creator-credits-heading"
+            >
+              <div className="creator-credits-main">
+                <span className="creator-credits-kicker">
+                  <Sprout size={15} aria-hidden="true" />
+                  Créditos y Autoría · Proyecto Educativo Abierto
+                </span>
+                <h2 id="creator-credits-heading" className="creator-credits-title">
+                  Creado por Byron Eliú Colindres Jiménez
+                </h2>
+                <p className="creator-credits-role">
+                  Fundador, Creador y Autor de CampoAbierto · Guatemala
+                </p>
+                <p className="creator-credits-desc">
+                  CampoAbierto fue ideado y desarrollado por{' '}
+                  <strong>Byron Eliú Colindres Jiménez</strong> para impulsar a jóvenes,
+                  estudiantes y futuros profesionales en Guatemala a dominar las ciencias
+                  agronómicas, el diseño territorial, la biotecnología vegetal y la gestión
+                  productiva con herramientas interactivas abiertas.
+                </p>
+              </div>
+              <div className="creator-credits-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => setActiveTab('pensum')}
+                >
+                  <GraduationCap size={15} />
+                  Explorar los 60 cursos
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => setActiveTab('herramientas')}
+                >
+                  <Calculator size={15} />
+                  Probar mapas y herramientas
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-accent btn-sm"
+                  onClick={() =>
+                    handleCopyLink('Enlace de CampoAbierto copiado para compartir.')
+                  }
+                >
+                  <Share2 size={15} />
+                  Compartir aplicación
+                </button>
+              </div>
+            </section>
           </>
         )}
 
@@ -1377,6 +1431,60 @@ export function App() {
         )}
         </React.Suspense>
       </main>
+
+      <footer className="site-footer" aria-label="Créditos del sitio">
+        <div className="site-footer-inner">
+          <div className="site-footer-brand">
+            <div className="site-footer-brand-title">
+              <Sprout size={16} aria-hidden="true" />
+              <strong>CampoAbierto</strong>
+            </div>
+            <p className="site-footer-mission">
+              Plataforma interactiva de agronomía, ciencias y tecnología aplicada a Guatemala.
+            </p>
+            <p id="site-creator-credit" className="site-footer-credit">
+              Creado y dirigido por <strong>Byron Eliú Colindres Jiménez</strong>
+            </p>
+          </div>
+          <nav className="site-footer-nav" aria-label="Accesos rápidos del pie de página">
+            <button
+              type="button"
+              className="site-footer-link"
+              onClick={() => setActiveTab('guias')}
+            >
+              Inicio
+            </button>
+            <button
+              type="button"
+              className="site-footer-link"
+              onClick={() => setActiveTab('pensum')}
+            >
+              Cursos
+            </button>
+            <button
+              type="button"
+              className="site-footer-link"
+              onClick={() => setActiveTab('estudio')}
+            >
+              Práctica
+            </button>
+            <button
+              type="button"
+              className="site-footer-link"
+              onClick={() => setActiveTab('herramientas')}
+            >
+              Herramientas
+            </button>
+            <button
+              type="button"
+              className="site-footer-link"
+              onClick={() => setActiveTab('consultas')}
+            >
+              Foros
+            </button>
+          </nav>
+        </div>
+      </footer>
 
       {/* Mobile Bottom Navigation */}
       <nav className="mobile-bottom-nav" aria-label="Navegación móvil">
