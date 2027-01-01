@@ -9,6 +9,7 @@ import {
   ClipboardCheck,
   ExternalLink,
   Eye,
+  Flame,
   GraduationCap,
   Instagram,
   LogIn,
@@ -65,6 +66,16 @@ import { PensumExplorer, ResourceTypeBadge } from './components/PensumExplorer';
 import { AgronomyDiagram, pickDiagramId } from './components/AgronomyDiagram';
 import { getCourseVisual } from './courseVisuals';
 import { GlobalSearchBar } from './components/GlobalSearchBar';
+import { DailyLearningHub } from './components/DailyLearningHub';
+import {
+  computeStreakStats,
+  loadLearningProgress,
+  mergeLearningProgress,
+  recordDailyActivity,
+  saveLearningProgress,
+  type LastLearningPosition,
+  type LearningProgressState
+} from './utils/learningProgress';
 
 const FieldTools = React.lazy(() => import('./components/FieldTools').then((m) => ({ default: m.FieldTools })));
 const CommunityQA = React.lazy(() => import('./components/CommunityQA').then((m) => ({ default: m.CommunityQA })));
@@ -160,6 +171,10 @@ export function App() {
   const [readingArticle, setReadingArticle] = useState<Article | null>(null);
   const [showSolution, setShowSolution] = useState(false);
   const [pendingCourseForPensum, setPendingCourseForPensum] = useState<Course | null>(null);
+  const [pendingModuleIdxForPensum, setPendingModuleIdxForPensum] = useState<number | null>(null);
+  const [learningProgress, setLearningProgress] = useState<LearningProgressState>(() =>
+    loadLearningProgress()
+  );
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem('campoabierto_theme_v1') === 'dark';
@@ -167,6 +182,10 @@ export function App() {
       return false;
     }
   });
+
+  useEffect(() => {
+    saveLearningProgress(learningProgress);
+  }, [learningProgress]);
 
   useEffect(() => {
     const theme = darkMode ? 'dark' : 'light';
@@ -453,6 +472,55 @@ export function App() {
       unsubAuth();
     };
   }, []);
+
+  // Cloud progress sync (ONLY runs when user is signed in; visitors stay 100% localStorage)
+  const cloudSyncReadyRef = React.useRef(false);
+  useEffect(() => {
+    cloudSyncReadyRef.current = false;
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const token = await user.getIdToken();
+        const res = await fetch('/api/user/progress', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok || cancelled) return;
+        const data = (await res.json()) as { progress?: Partial<LearningProgressState> | null };
+        if (cancelled) return;
+        if (data?.progress) {
+          setLearningProgress((prev) => mergeLearningProgress(prev, data.progress));
+        }
+      } catch {
+        // Offline or unreachable — keep local progress intact
+      } finally {
+        if (!cancelled) cloudSyncReadyRef.current = true;
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  useEffect(() => {
+    if (!user || !cloudSyncReadyRef.current) return;
+    const timer = window.setTimeout(async () => {
+      try {
+        const token = await user.getIdToken();
+        await fetch('/api/user/progress', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify(learningProgress)
+        });
+      } catch {
+        // Keep local progress if cloud sync temporarily fails
+      }
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [user, learningProgress]);
 
   const ensureAuthenticated = useCallback(async (): Promise<User | null> => {
     if (auth.currentUser) return auth.currentUser;
@@ -744,10 +812,13 @@ export function App() {
       );
   }, [publicArticles, guideArea, guideType, guideCycle, guideSearch]);
 
-  const [sessionPassedIds, setSessionPassedIds] = useState<string[]>([]);
+  const streakStats = useMemo(
+    () => computeStreakStats(learningProgress.activeDays, learningProgress.dailyActionsByDate),
+    [learningProgress.activeDays, learningProgress.dailyActionsByDate]
+  );
 
   const passedCourseIds = useMemo(() => {
-    const set = new Set<string>(sessionPassedIds);
+    const set = new Set<string>(learningProgress.passedCourseIds);
     for (const d of myDecks) {
       const deckCourse = d.courseName;
       if (d.quizBestScore >= 70 && deckCourse) {
@@ -758,12 +829,21 @@ export function App() {
       }
     }
     return Array.from(set);
-  }, [sessionPassedIds, myDecks, courses]);
+  }, [learningProgress.passedCourseIds, myDecks, courses]);
 
   const handleMarkCoursePassed = useCallback(
     (course: Course, scorePct: number) => {
-      setSessionPassedIds((prev) => (prev.includes(course.id) ? prev : [...prev, course.id]));
-      showToast(`¡Aprobaste ${course.name} con ${scorePct}%!`);
+      setLearningProgress((prev) => {
+        const nextPassed = prev.passedCourseIds.includes(course.id)
+          ? prev.passedCourseIds
+          : [...prev.passedCourseIds, course.id];
+        const xpGain = prev.passedCourseIds.includes(course.id) ? 20 : 100;
+        return recordDailyActivity(
+          { ...prev, passedCourseIds: nextPassed },
+          xpGain
+        );
+      });
+      showToast(`¡Aprobaste ${course.name} con ${scorePct}%! (+100 XP)`);
       if (auth.currentUser) {
         const alreadySaved = myDecks.some(
           (d) =>
@@ -796,6 +876,90 @@ export function App() {
     },
     [myDecks, showToast]
   );
+
+  const handleAnswerCheck = useCallback((checkId: string, optionIdx: number) => {
+    setLearningProgress((prev) => {
+      const isNew = prev.checkAnswers[checkId] === undefined;
+      const nextChecks = { ...prev.checkAnswers, [checkId]: optionIdx };
+      const updated = { ...prev, checkAnswers: nextChecks };
+      return isNew
+        ? recordDailyActivity(updated, 10)
+        : { ...updated, updatedAt: new Date().toISOString() };
+    });
+  }, []);
+
+  const handlePositionChange = useCallback((pos: LastLearningPosition) => {
+    setLearningProgress((prev) => {
+      const sameLast =
+        prev.lastPosition?.courseId === pos.courseId &&
+        prev.lastPosition?.moduleIdx === pos.moduleIdx &&
+        prev.lastPosition?.moduleTitle === pos.moduleTitle;
+      const existingPos = prev.courseModulePositions[pos.courseId];
+      const existingVisited = prev.visitedUnitsByCourse[pos.courseId] || [];
+      const alreadyVisited = existingVisited.includes(pos.moduleIdx);
+      if (sameLast && existingPos === pos.moduleIdx && alreadyVisited) {
+        return prev;
+      }
+      const nextVisited = alreadyVisited
+        ? existingVisited
+        : [...existingVisited, pos.moduleIdx].sort((a, b) => a - b).slice(0, 50);
+      const nextState: LearningProgressState = {
+        ...prev,
+        courseModulePositions: {
+          ...prev.courseModulePositions,
+          [pos.courseId]: pos.moduleIdx
+        },
+        visitedUnitsByCourse: {
+          ...prev.visitedUnitsByCourse,
+          [pos.courseId]: nextVisited
+        },
+        lastPosition: pos,
+        updatedAt: pos.updatedAt
+      };
+      return alreadyVisited ? nextState : recordDailyActivity(nextState, 5);
+    });
+  }, []);
+
+  const handleSolveDailyChallenge = useCallback(
+    (dateKey: string, xpGain: number) => {
+      setLearningProgress((prev) => {
+        if (prev.dailyChallengeSolvedDates.includes(dateKey)) return prev;
+        return recordDailyActivity(
+          {
+            ...prev,
+            dailyChallengeSolvedDates: [...prev.dailyChallengeSolvedDates, dateKey].slice(-400)
+          },
+          xpGain,
+          dateKey
+        );
+      });
+      showToast(`¡Reto diario registrado! +${xpGain} XP y racha actualizada.`);
+    },
+    [showToast]
+  );
+
+  const handleChangeDailyGoal = useCallback(
+    (target: number) => {
+      const clamped = Math.max(1, Math.min(15, Math.round(target)));
+      setLearningProgress((prev) => ({
+        ...prev,
+        dailyGoalTarget: clamped,
+        updatedAt: new Date().toISOString()
+      }));
+      showToast(`Meta diaria ajustada a ${clamped} actividades.`);
+    },
+    [showToast]
+  );
+
+  const handleRecordStudyActivity = useCallback((xpGain: number) => {
+    setLearningProgress((prev) => recordDailyActivity(prev, xpGain));
+  }, []);
+
+  const handleResumeCourse = useCallback((course: Course, moduleIdx: number) => {
+    setPendingCourseForPensum(course);
+    setPendingModuleIdxForPensum(Math.max(0, moduleIdx));
+    setActiveTab('pensum');
+  }, []);
 
   const navItems: { id: ActiveTab; label: string; shortLabel: string; icon: React.ReactNode }[] = [
     { id: 'guias', label: 'Aprender', shortLabel: 'Aprender', icon: <BookOpen size={16} /> },
@@ -941,6 +1105,29 @@ export function App() {
               </button>
             )}
             <button
+              id="header-streak-btn"
+              type="button"
+              className={`header-streak-pill ${streakStats.activeToday ? 'is-active' : ''}`}
+              onClick={() => {
+                setActiveTab('guias');
+                window.setTimeout(() => {
+                  document.getElementById('daily-learning-hub')?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                  });
+                }, 60);
+              }}
+              title={
+                streakStats.activeToday
+                  ? `Racha activa: ${streakStats.currentStreak} ${streakStats.currentStreak === 1 ? 'día' : 'días'}`
+                  : 'Ver tu racha y reto diario'
+              }
+              aria-label={`Racha diaria: ${streakStats.currentStreak} ${streakStats.currentStreak === 1 ? 'día' : 'días'}`}
+            >
+              <Flame size={14} aria-hidden="true" />
+              <span>{streakStats.currentStreak}</span>
+            </button>
+            <button
               id="theme-toggle-btn"
               type="button"
               className="btn btn-ghost btn-sm"
@@ -1023,6 +1210,17 @@ export function App() {
                 />
               </div>
             </section>
+
+            <DailyLearningHub
+              progress={learningProgress}
+              courses={courses}
+              user={user}
+              onResumeCourse={handleResumeCourse}
+              onOpenPensum={() => setActiveTab('pensum')}
+              onSolveDailyChallenge={handleSolveDailyChallenge}
+              onChangeDailyGoal={handleChangeDailyGoal}
+              onRequestSignIn={handleManualSignIn}
+            />
 
             <section className="instagram-strip" aria-label="Conexión con Instagram">
               <div className="ig-info">
@@ -1319,7 +1517,17 @@ export function App() {
               setActiveTab('estudio');
             }}
             initialSelectedCourse={pendingCourseForPensum}
-            onClearInitialCourse={() => setPendingCourseForPensum(null)}
+            initialModuleIdx={pendingModuleIdxForPensum}
+            onClearInitialCourse={() => {
+              setPendingCourseForPensum(null);
+              setPendingModuleIdxForPensum(null);
+            }}
+            savedCheckAnswers={learningProgress.checkAnswers}
+            courseModulePositions={learningProgress.courseModulePositions}
+            visitedUnitsByCourse={learningProgress.visitedUnitsByCourse}
+            lastPosition={learningProgress.lastPosition}
+            onAnswerCheck={handleAnswerCheck}
+            onPositionChange={handlePositionChange}
           />
         )}
 
@@ -1341,6 +1549,7 @@ export function App() {
             onSaveDeck={handleSaveStudyDeck}
             onDeleteDeck={handleDeleteStudyDeck}
             onOpenArticle={openArticleReader}
+            onRecordStudyActivity={handleRecordStudyActivity}
           />
         )}
 

@@ -271,8 +271,153 @@ async function requireAdmin(req, res, next) {
   }
 }
 
+async function requireAuthUser(req, res, next) {
+  try {
+    if (!adminAuth || !adminDb) {
+      return res.status(503).json({ error: 'Servicio de autenticación no disponible' });
+    }
+    const authHeader = req.headers.authorization || '';
+    if (!authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({ error: 'Autenticación requerida' });
+    }
+    const token = authHeader.slice(7).trim();
+    if (!token) {
+      return res.status(401).json({ error: 'Token inválido' });
+    }
+    const decoded = await adminAuth.verifyIdToken(token);
+    req.authUser = {
+      uid: decoded.uid,
+      email: String(decoded.email || '').toLowerCase()
+    };
+    return next();
+  } catch (err) {
+    console.warn('User auth failed:', err?.message || err);
+    return res.status(401).json({ error: 'Sesión expirada o inválida' });
+  }
+}
+
+const PROGRESS_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function sanitizeLearningProgress(body) {
+  const input = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
+
+  const sanitizeStrList = (arr, maxLen, onlyDates = false) => {
+    if (!Array.isArray(arr)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const item of arr) {
+      if (typeof item !== 'string') continue;
+      const val = sanitizeText(item, 140);
+      if (!val) continue;
+      if (onlyDates && !PROGRESS_DATE_RE.test(val)) continue;
+      if (!seen.has(val)) {
+        seen.add(val);
+        out.push(val);
+      }
+      if (out.length >= maxLen) break;
+    }
+    return onlyDates ? out.sort() : out;
+  };
+
+  const sanitizeIntMap = (obj, minVal, maxVal, maxKeys, onlyDates = false) => {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return {};
+    const out = {};
+    let count = 0;
+    for (const [k, v] of Object.entries(obj)) {
+      if (count >= maxKeys) break;
+      const key = sanitizeText(k, 140);
+      if (!key) continue;
+      if (onlyDates && !PROGRESS_DATE_RE.test(key)) continue;
+      if (typeof v !== 'number' || !Number.isFinite(v)) continue;
+      out[key] = Math.max(minVal, Math.min(maxVal, Math.round(v)));
+      count += 1;
+    }
+    return out;
+  };
+
+  const visitedUnitsByCourse = {};
+  if (input.visitedUnitsByCourse && typeof input.visitedUnitsByCourse === 'object' && !Array.isArray(input.visitedUnitsByCourse)) {
+    let keyCount = 0;
+    for (const [k, v] of Object.entries(input.visitedUnitsByCourse)) {
+      if (keyCount >= 120) break;
+      const key = sanitizeText(k, 140);
+      if (!key || !Array.isArray(v)) continue;
+      const uniq = new Set();
+      for (const idx of v) {
+        if (typeof idx === 'number' && Number.isFinite(idx) && idx >= 0 && idx <= 50) {
+          uniq.add(Math.round(idx));
+        }
+        if (uniq.size >= 50) break;
+      }
+      visitedUnitsByCourse[key] = Array.from(uniq).sort((a, b) => a - b);
+      keyCount += 1;
+    }
+  }
+
+  let lastPosition = null;
+  if (input.lastPosition && typeof input.lastPosition === 'object' && !Array.isArray(input.lastPosition)) {
+    const lp = input.lastPosition;
+    const courseId = sanitizeText(lp.courseId, 140);
+    const courseName = sanitizeText(lp.courseName, 140);
+    if (courseId && courseName) {
+      lastPosition = {
+        courseId,
+        courseName,
+        cycle: typeof lp.cycle === 'number' && Number.isFinite(lp.cycle) ? Math.max(1, Math.min(10, Math.round(lp.cycle))) : 1,
+        area: sanitizeText(lp.area, 80) || 'Ciencias Básicas',
+        moduleIdx: typeof lp.moduleIdx === 'number' && Number.isFinite(lp.moduleIdx) ? Math.max(0, Math.min(50, Math.round(lp.moduleIdx))) : 0,
+        moduleTitle: sanitizeText(lp.moduleTitle, 180) || 'Unidad 1',
+        isDeepCourse: Boolean(lp.isDeepCourse),
+        totalUnits: typeof lp.totalUnits === 'number' && Number.isFinite(lp.totalUnits) ? Math.max(1, Math.min(50, Math.round(lp.totalUnits))) : 1,
+        updatedAt: sanitizeText(lp.updatedAt, 40) || new Date().toISOString()
+      };
+    }
+  }
+
+  return {
+    passedCourseIds: sanitizeStrList(input.passedCourseIds, 100),
+    checkAnswers: sanitizeIntMap(input.checkAnswers, 0, 10, 1500),
+    courseModulePositions: sanitizeIntMap(input.courseModulePositions, 0, 50, 120),
+    visitedUnitsByCourse,
+    activeDays: sanitizeStrList(input.activeDays, 400, true),
+    dailyActionsByDate: sanitizeIntMap(input.dailyActionsByDate, 0, 500, 400, true),
+    dailyGoalTarget:
+      typeof input.dailyGoalTarget === 'number' && Number.isFinite(input.dailyGoalTarget)
+        ? Math.max(1, Math.min(15, Math.round(input.dailyGoalTarget)))
+        : 3,
+    dailyChallengeSolvedDates: sanitizeStrList(input.dailyChallengeSolvedDates, 400, true),
+    totalXp:
+      typeof input.totalXp === 'number' && Number.isFinite(input.totalXp)
+        ? Math.max(0, Math.min(1_000_000, Math.round(input.totalXp)))
+        : 0,
+    lastPosition,
+    updatedAt: sanitizeText(input.updatedAt, 40) || new Date().toISOString()
+  };
+}
+
 app.get('/api/health', async (_req, res) => {
   res.json({ ok: true, service: 'campo-abierto-agronomia' });
+});
+
+app.get('/api/user/progress', requireAuthUser, async (req, res) => {
+  try {
+    const snap = await adminDb.collection('userProgress').doc(req.authUser.uid).get();
+    res.json({ progress: snap.exists ? snap.data() : null });
+  } catch (err) {
+    console.error('Failed to load user progress:', err);
+    res.status(500).json({ error: 'No se pudo cargar tu progreso' });
+  }
+});
+
+app.put('/api/user/progress', createRateLimiter(40, 60_000), requireAuthUser, async (req, res) => {
+  try {
+    const clean = sanitizeLearningProgress(req.body);
+    await adminDb.collection('userProgress').doc(req.authUser.uid).set(clean, { merge: true });
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('Failed to save user progress:', err);
+    res.status(500).json({ error: 'No se pudo guardar tu progreso' });
+  }
 });
 
 app.post('/api/bootstrap', createRateLimiter(20, 60_000), async (_req, res) => {

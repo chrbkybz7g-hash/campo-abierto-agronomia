@@ -73,6 +73,7 @@ import {
 import { COURSE_SYLLABUS } from '../../course-syllabus-data.js';
 import { buildBundleForCourseOrArticle } from '../studyEngine';
 import { pickReferencesForCourse } from '../data/scientificReferences';
+import type { LastLearningPosition } from '../utils/learningProgress';
 
 interface PensumExplorerProps {
   courses: Course[];
@@ -90,7 +91,14 @@ interface PensumExplorerProps {
   onOpenCourseForum: (courseName: string, area: AgronomyArea) => void;
   onStudyCourse: (course: Course) => void;
   initialSelectedCourse?: Course | null;
+  initialModuleIdx?: number | null;
   onClearInitialCourse?: () => void;
+  savedCheckAnswers?: Record<string, number>;
+  courseModulePositions?: Record<string, number>;
+  visitedUnitsByCourse?: Record<string, number[]>;
+  lastPosition?: LastLearningPosition | null;
+  onAnswerCheck?: (checkId: string, optionIdx: number) => void;
+  onPositionChange?: (pos: LastLearningPosition) => void;
 }
 
 function CourseIcon({ kind, size = 15 }: { kind: CourseIconKind; size?: number }) {
@@ -255,7 +263,14 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
   onOpenCourseForum,
   onStudyCourse,
   initialSelectedCourse,
-  onClearInitialCourse
+  initialModuleIdx,
+  onClearInitialCourse,
+  savedCheckAnswers,
+  courseModulePositions,
+  visitedUnitsByCourse,
+  lastPosition,
+  onAnswerCheck,
+  onPositionChange
 }) => {
   const [search, setSearch] = useState('');
   const [selectedCycle, setSelectedCycle] = useState<number>(0);
@@ -268,13 +283,18 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
 
   useEffect(() => {
     if (initialSelectedCourse) {
+      const targetIdx =
+        typeof initialModuleIdx === 'number'
+          ? Math.max(0, initialModuleIdx)
+          : Math.max(0, courseModulePositions?.[initialSelectedCourse.id] ?? 0);
       setPreviewAllSemesters(true);
       setActiveCourse(initialSelectedCourse);
-      setActiveModuleIdx(0);
-      setActiveSyllabusIdx(0);
+      setClassroomTab('temas');
+      setActiveModuleIdx(targetIdx);
+      setActiveSyllabusIdx(targetIdx);
       onClearInitialCourse?.();
     }
-  }, [initialSelectedCourse, onClearInitialCourse]);
+  }, [initialSelectedCourse, initialModuleIdx, courseModulePositions, onClearInitialCourse]);
   const [classroomTab, setClassroomTab] = useState<ClassroomTab>('temas');
   const [materialSubFilter, setMaterialSubFilter] = useState<'todos' | ResourceType>('todos');
 
@@ -285,11 +305,27 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
   const [checkAnswers, setCheckAnswers] = useState<Record<string, number>>(() => {
     try {
       const saved = window.localStorage.getItem('agroestudiante_module_checks_v1');
-      return saved ? (JSON.parse(saved) as Record<string, number>) : {};
+      const localParsed = saved ? (JSON.parse(saved) as Record<string, number>) : {};
+      return savedCheckAnswers ? { ...savedCheckAnswers, ...localParsed } : localParsed;
     } catch {
-      return {};
+      return savedCheckAnswers ? { ...savedCheckAnswers } : {};
     }
   });
+
+  useEffect(() => {
+    if (!savedCheckAnswers) return;
+    setCheckAnswers((prev) => {
+      let changed = false;
+      const merged = { ...prev };
+      for (const [k, v] of Object.entries(savedCheckAnswers)) {
+        if (merged[k] === undefined) {
+          merged[k] = v;
+          changed = true;
+        }
+      }
+      return changed ? merged : prev;
+    });
+  }, [savedCheckAnswers]);
 
   useEffect(() => {
     try {
@@ -459,18 +495,43 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
       );
       return;
     }
+    const savedIdx = Math.max(0, courseModulePositions?.[course.id] ?? 0);
     setLockedNotice('');
     setActiveCourse(course);
     setClassroomTab('temas');
     setMaterialSubFilter('todos');
-    setActiveModuleIdx(0);
-    setActiveSyllabusIdx(0);
+    setActiveModuleIdx(savedIdx);
+    setActiveSyllabusIdx(savedIdx);
     setMobileSyllabusOpen(false);
     setExamIdx(0);
     setExamSelected(null);
     setExamCorrect(0);
     setExamFinished(false);
   };
+
+  useEffect(() => {
+    if (!activeCourse || !onPositionChange) return;
+    const isDeep = Boolean(deepCourse);
+    const totalUnits = isDeep
+      ? Math.max(1, deepCourse?.modules.length || 1)
+      : Math.max(1, syllabusTopics.length || 1);
+    const rawIdx = isDeep ? activeModuleIdx : activeSyllabusIdx;
+    const safeIdx = Math.max(0, Math.min(totalUnits - 1, rawIdx));
+    const moduleTitle = isDeep
+      ? deepCourse?.modules[safeIdx]?.title || `Módulo ${safeIdx + 1}`
+      : syllabusTopics[safeIdx]?.title || `Unidad ${safeIdx + 1}`;
+    onPositionChange({
+      courseId: activeCourse.id,
+      courseName: activeCourse.name,
+      cycle: activeCourse.cycle,
+      area: activeCourse.area,
+      moduleIdx: safeIdx,
+      moduleTitle,
+      isDeepCourse: isDeep,
+      totalUnits,
+      updatedAt: new Date().toISOString()
+    });
+  }, [activeCourse, activeModuleIdx, activeSyllabusIdx, deepCourse, syllabusTopics, onPositionChange]);
 
   const resetCourseExam = () => {
     setExamIdx(0);
@@ -1132,12 +1193,13 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
                                   key={oIdx}
                                   type="button"
                                   className={`quiz-option-btn ${cls}`}
-                                  onClick={() =>
+                                  onClick={() => {
                                     setCheckAnswers((prev) => ({
                                       ...prev,
                                       [chk.id]: oIdx
-                                    }))
-                                  }
+                                    }));
+                                    onAnswerCheck?.(chk.id, oIdx);
+                                  }}
                                 >
                                   <span className="quiz-opt-letter">
                                     {String.fromCharCode(65 + oIdx)}
@@ -1777,6 +1839,46 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
         </button>
       </div>
 
+      {/* Resume Last Course Strip */}
+      {lastPosition && (() => {
+        const resumeMatch =
+          courses.find((c) => c.id === lastPosition.courseId) ||
+          courses.find((c) => c.name.toLowerCase() === lastPosition.courseName.toLowerCase());
+        if (!resumeMatch) return null;
+        return (
+          <div className="catalog-resume-strip">
+            <div className="catalog-resume-copy">
+              <span className="catalog-resume-label">Último estudio guardado</span>
+              <strong>
+                {lastPosition.courseName} · Unidad {lastPosition.moduleIdx + 1}/
+                {lastPosition.totalUnits}
+              </strong>
+              <span className="catalog-resume-unit">{lastPosition.moduleTitle}</span>
+            </div>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => {
+                setPreviewAllSemesters((prev) => prev || resumeMatch.cycle > highestUnlockedSemester);
+                setLockedNotice('');
+                setActiveCourse(resumeMatch);
+                setClassroomTab('temas');
+                setMaterialSubFilter('todos');
+                setActiveModuleIdx(lastPosition.moduleIdx);
+                setActiveSyllabusIdx(lastPosition.moduleIdx);
+                setMobileSyllabusOpen(false);
+                setExamIdx(0);
+                setExamSelected(null);
+                setExamCorrect(0);
+                setExamFinished(false);
+              }}
+            >
+              Seguir aprendiendo →
+            </button>
+          </div>
+        );
+      })()}
+
       {/* Semester Progression Banner */}
       <div className="semester-progress-banner">
         <div className="sem-prog-info">
@@ -1954,6 +2056,41 @@ export const PensumExplorer: React.FC<PensumExplorerProps> = ({
                       </div>
                       <div className="course-card-body">
                         <p>{course.summary}</p>
+                        {(() => {
+                          const completedMods = deepEntry
+                            ? deepEntry.modules.filter((m) => isModuleCompleted(m, checkAnswers)).length
+                            : 0;
+                          const visitedCount = visitedUnitsByCourse?.[course.id]?.length || 0;
+                          const savedPos = courseModulePositions?.[course.id];
+                          if (!isPassed && completedMods === 0 && visitedCount === 0 && savedPos === undefined) {
+                            return null;
+                          }
+                          const totalMods = deepEntry ? deepEntry.modules.length : 4;
+                          const pct = isPassed
+                            ? 100
+                            : deepEntry && completedMods > 0
+                              ? Math.round((completedMods / Math.max(1, totalMods)) * 100)
+                              : Math.min(95, Math.max(12, Math.round((Math.max(1, visitedCount) / Math.max(1, totalMods)) * 100)));
+                          const label = isPassed
+                            ? 'Aprobado · 100%'
+                            : deepEntry && completedMods > 0
+                              ? `${completedMods}/${totalMods} módulos dominados`
+                              : `En curso · Unidad ${(savedPos ?? 0) + 1}`;
+                          return (
+                            <div className="course-card-progress">
+                              <div className="course-card-progress-meta">
+                                <span>{label}</span>
+                                <span>{pct}%</span>
+                              </div>
+                              <div className="course-card-progress-track">
+                                <div
+                                  className="course-card-progress-fill"
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })()}
                         <div className="course-card-counts">
                           <span>
                             <BookOpen size={12} /> {resCount}{' '}

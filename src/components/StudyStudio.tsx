@@ -54,6 +54,7 @@ interface StudyStudioProps {
   }) => Promise<void>;
   onDeleteDeck: (id: string) => Promise<void>;
   onOpenArticle: (article: Article) => void;
+  onRecordStudyActivity?: (xpGain: number) => void;
 }
 
 type StudyMode = 'flashcards' | 'quiz' | 'tutor' | 'generador';
@@ -70,7 +71,8 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
   onClearInitialContext,
   onSaveDeck,
   onDeleteDeck,
-  onOpenArticle
+  onOpenArticle,
+  onRecordStudyActivity
 }) => {
   const [mode, setMode] = useState<StudyMode>('quiz');
   const [selectedArea, setSelectedArea] = useState<AgronomyArea>(initialArea || 'Ciencias Básicas');
@@ -277,6 +279,7 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
 
     // Mastered
     setStreak((s) => s + 1);
+    onRecordStudyActivity?.(15);
     setMasteredIds((prev) => {
       const next = new Set(prev);
       next.add(currentCard.id);
@@ -311,6 +314,7 @@ export const StudyStudio: React.FC<StudyStudioProps> = ({
       const pct = Math.round((quizCorrect / Math.max(1, quizQuestions.length)) * 100);
       setBestQuizScore((prev) => Math.max(prev, pct));
       setQuizFinished(true);
+      onRecordStudyActivity?.(35);
     } else {
       setQuizIdx((i) => i + 1);
       setSelectedOption(null);

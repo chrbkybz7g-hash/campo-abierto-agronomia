@@ -369,6 +369,11 @@ service cloud.firestore {
       allow create, update, delete: if false;
     }
 
+    match /userProgress/{userId} {
+      allow get, create, update: if isAuthenticated() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

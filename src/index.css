@@ -5668,12 +5668,552 @@ body {
   }
 }
 
+/* Header Streak Badge & Daily Learning Hub */
+.header-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.34rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.header-streak-pill:hover {
+  border-color: var(--accent-terracotta);
+  transform: translateY(-1px);
+}
+
+.header-streak-pill.is-active {
+  background: rgba(184, 86, 40, 0.14);
+  border-color: rgba(184, 86, 40, 0.45);
+  color: var(--accent-terracotta);
+}
+
+.daily-hub-shell {
+  margin: 1.35rem 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.daily-hub-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.daily-hub-streak-card {
+  border-top: 3px solid var(--accent-terracotta);
+}
+
+.daily-hub-resume-card {
+  border-top: 3px solid var(--accent-leaf);
+}
+
+.daily-hub-challenge-card {
+  border-top: 3px solid var(--accent-gold);
+}
+
+.daily-hub-card-head,
+.daily-streak-title-row,
+.daily-challenge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.daily-flame-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+}
+
+.daily-flame-badge.is-lit {
+  color: var(--accent-terracotta);
+}
+
+.daily-status-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.daily-status-pill.is-active {
+  background: rgba(46, 107, 72, 0.14);
+  color: var(--accent-leaf);
+}
+
+.daily-rank-pill {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  padding: 0.22rem 0.62rem;
+  align-self: flex-start;
+}
+
+.daily-week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0.1rem 0;
+}
+
+.daily-day-dot {
+  aspect-ratio: 1 / 1;
+  max-width: 38px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 999px;
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: transparent;
+}
+
+.daily-day-dot.is-today {
+  border-style: solid;
+  border-color: var(--accent-terracotta);
+  color: var(--ink-primary);
+}
+
+.daily-day-dot.is-done {
+  background: var(--accent-leaf);
+  border-style: solid;
+  border-color: var(--accent-leaf);
+  color: #f7f4ec;
+}
+
+.daily-day-dot.is-done.is-today {
+  box-shadow: 0 0 0 2px rgba(46, 107, 72, 0.28);
+}
+
+.daily-goal-box {
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.72rem;
+}
+
+.daily-goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.daily-goal-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.daily-goal-pills {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.daily-goal-btn {
+  appearance: none;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.daily-goal-btn.is-selected {
+  background: var(--accent-leaf);
+  border-color: var(--accent-leaf);
+  color: #f7f4ec;
+}
+
+.daily-sync-row {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.daily-sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.daily-sync-status.is-cloud {
+  color: var(--accent-leaf);
+  font-weight: 600;
+}
+
+.daily-sync-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--accent-terracotta);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.daily-hub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-leaf);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.daily-hub-kicker.is-gold {
+  color: #8f6212;
+}
+
+.daily-resume-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.daily-resume-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--accent-terracotta);
+}
+
+.daily-resume-unit {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.daily-stats-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: auto;
+}
+
+.daily-hub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.daily-challenge-question {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink-primary);
+}
+
+.daily-challenge-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.daily-challenge-opt {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.46rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.32;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.daily-challenge-opt:hover:not(:disabled) {
+  border-color: var(--accent-leaf);
+  background: rgba(46, 107, 72, 0.06);
+}
+
+.daily-challenge-opt:disabled {
+  cursor: default;
+}
+
+.daily-challenge-opt.is-correct {
+  border-color: #2e6b48;
+  background: rgba(46, 107, 72, 0.14);
+  color: #164028;
+  font-weight: 600;
+}
+
+.daily-challenge-opt.is-wrong {
+  border-color: #b42318;
+  background: rgba(180, 35, 24, 0.1);
+  color: #7a1811;
+}
+
+.daily-opt-letter {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.daily-opt-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.daily-challenge-feedback {
+  background: rgba(46, 107, 72, 0.08);
+  border-left: 3px solid var(--accent-leaf);
+  border-radius: var(--radius-sm);
+  padding: 0.52rem 0.65rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.daily-challenge-feedback strong {
+  display: block;
+  color: var(--ink-primary);
+  margin-bottom: 0.18rem;
+}
+
+.daily-challenge-feedback p {
+  margin: 0 0 0.25rem;
+}
+
+/* Catalog Resume Strip & Course Card Progress Bar */
+.catalog-resume-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(46, 107, 72, 0.28);
+  border-left: 4px solid var(--accent-leaf);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.catalog-resume-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.catalog-resume-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--accent-leaf);
+}
+
+.catalog-resume-copy strong {
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+}
+
+.catalog-resume-unit {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.course-card-progress {
+  margin-top: 0.45rem;
+  margin-bottom: 0.35rem;
+  width: 100%;
+}
+
+.course-card-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-leaf);
+  margin-bottom: 0.22rem;
+}
+
+.course-card-progress-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(23, 53, 38, 0.1);
+  overflow: hidden;
+}
+
+.course-card-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-leaf);
+  transition: width 0.25s ease;
+}
+
+/* Dark Mode Overrides for Progress & Daily Hub */
+:root[data-theme='dark'] .daily-hub-card,
+:root[data-theme='dark'] .catalog-resume-strip {
+  background: #17231d;
+  border-color: var(--border-soft);
+}
+
+:root[data-theme='dark'] .daily-hub-resume-card,
+:root[data-theme='dark'] .catalog-resume-strip {
+  border-left-color: #6bc28c;
+}
+
+:root[data-theme='dark'] .daily-hub-kicker,
+:root[data-theme='dark'] .catalog-resume-label,
+:root[data-theme='dark'] .course-card-progress-meta,
+:root[data-theme='dark'] .daily-sync-status.is-cloud,
+:root[data-theme='dark'] .daily-status-pill.is-active {
+  color: #8ce0aa;
+}
+
+:root[data-theme='dark'] .daily-hub-kicker.is-gold {
+  color: #f3c96b;
+}
+
+:root[data-theme='dark'] .daily-flame-badge.is-lit,
+:root[data-theme='dark'] .header-streak-pill.is-active,
+:root[data-theme='dark'] .daily-resume-meta,
+:root[data-theme='dark'] .daily-sync-link {
+  color: #f2a478;
+}
+
+:root[data-theme='dark'] .header-streak-pill {
+  background: #17231d;
+  color: var(--ink-primary);
+}
+
+:root[data-theme='dark'] .daily-challenge-opt {
+  background: #1e2e26;
+  color: var(--ink-primary);
+  border-color: var(--border-soft);
+}
+
+:root[data-theme='dark'] .daily-challenge-opt.is-correct {
+  background: rgba(107, 194, 140, 0.2);
+  border-color: #6bc28c;
+  color: #dcfce7;
+}
+
+:root[data-theme='dark'] .daily-challenge-opt.is-wrong {
+  background: rgba(248, 113, 113, 0.16);
+  border-color: #f87171;
+  color: #fee2e2;
+}
+
+:root[data-theme='dark'] .course-card-progress-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme='dark'] .course-card-progress-fill,
+:root[data-theme='dark'] .daily-day-dot.is-done,
+:root[data-theme='dark'] .daily-goal-btn.is-selected {
+  background: #4ca36d;
+  border-color: #4ca36d;
+}
+
+@media (max-width: 980px) {
+  .daily-hub-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .header-streak-pill {
+    padding: 0.3rem 0.48rem;
+    font-size: 0.74rem;
+    gap: 0.2rem;
+  }
+
+  .daily-hub-card {
+    padding: 1rem;
+  }
+
+  .daily-hub-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
 /* Clean Study-Sheet Print Mode */
 @media print {
   .site-header,
   .mobile-bottom-nav,
   .site-footer,
   .creator-credits-card,
+  .daily-hub-shell,
+  .header-streak-pill,
+  .catalog-resume-strip,
   .admin-preview-bar,
   .workspace-topbar,
   .workspace-sidebar,
